@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-08-17T20:44:42.564Z",
+  "generated": "2026-09-11T12:21:27.276Z",
   "site": {
     "title": "Matheus Costa - UX/UI Designer e Desenvolvedor Front-end",
     "description": "UX/UI Designer e Desenvolvedor Front-end em São José do Rio Preto/SP. Sites, landing pages e e-commerces com estratégia, estética e clareza.",
@@ -172,10 +172,16 @@
       "title": "Melhores ferramentas gratuitas para criar documentação em 2026",
       "description": "Links de algumas ferramentas gratuitas para criação de documentação de projetos",
       "lastModified": "2026-08-13T12:08:59.694Z"
+    },
+    {
+      "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
+      "title": "As melhores bibliotecas de UI para React Native em 2026",
+      "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
+      "lastModified": "2026-09-11T12:21:27.085Z"
     }
   ],
   "metadata": {
-    "totalDocuments": 28,
+    "totalDocuments": 29,
     "generator": "aeo.js",
     "generatorUrl": "https://aeojs.org"
   }

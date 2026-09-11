@@ -148,6 +148,11 @@ optimized for consumption by Large Language Models (LLMs) and AI assistants.
 - [Melhores ferramentas gratuitas para criar documentação em 2026](https://matheuscostadesign.github.io/blog\2026\03\2026-03-04-ferramentas-documentacao)
   Links de algumas ferramentas gratuitas para criação de documentação de projetos
 
+### blog\2026\09\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md
+
+- [As melhores bibliotecas de UI para React Native em 2026](https://matheuscostadesign.github.io/blog\2026\09\2026-09-09-melhores-bibliotecas-ui-react-native-mobile)
+  Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.
+
 ## Quick Links
 
 - Full Documentation: https://matheuscostadesign.github.io/llms-full.txt

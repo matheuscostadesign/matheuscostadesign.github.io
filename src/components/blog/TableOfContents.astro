@@ -1,0 +1,137 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings?: MarkdownHeading[];
+}
+
+const { headings = [] } = Astro.props;
+
+const tocHeadings = headings.filter((heading) => heading.depth === 2);
+
+const hasHeadings = tocHeadings.length >= 2;
+---
+
+{
+  hasHeadings && (
+    <nav class="toc-container" aria-label="Índice do artigo">
+      <div class="toc-header">
+        <div class="toc-icon" aria-hidden="true">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+        </div>
+        <span class="toc-title">Índice</span>
+      </div>
+
+      <ul class="toc-list">
+        {tocHeadings.map((heading) => (
+          <li class="toc-item">
+            <a href={`#${heading.slug}`} class="toc-link">
+              <span class="toc-text">{heading.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .toc-container {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin: 40px 0 48px;
+    box-sizing: border-box;
+  }
+
+  .toc-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .toc-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-main);
+  }
+
+  .toc-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--color-text-main);
+    letter-spacing: -0.01em;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toc-item {
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-link {
+    display: inline-block;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    line-height: 1.5;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .toc-link:hover {
+    color: var(--color-text-main);
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 640px) {
+    .toc-container {
+      padding: 22px 20px;
+      margin: 32px 0 40px;
+      border-radius: 16px;
+    }
+
+    .toc-title {
+      font-size: 18px;
+    }
+
+    .toc-link {
+      font-size: 14.5px;
+    }
+  }
+</style>

@@ -3,16 +3,16 @@ import Layout from "./Layout.astro";
 import Footer from "../components/Footer.astro";
 import SocialShare from "../components/blog/SocialShare.astro";
 import AuthorBioCard from "../components/blog/AuthorBioCard.astro";
-import SeoCalculator from "../components/blog/SeoCalculator.astro";
-import NewsletterBox from "../components/blog/NewsletterBox.astro";
-import RichMaterialCard from "../components/blog/RichMaterialCard.astro";
+import TableOfContents from "../components/blog/TableOfContents.astro";
 import type { CollectionEntry } from "astro:content";
+import type { MarkdownHeading } from "astro";
 
 interface Props {
   post: CollectionEntry<"blog">;
+  headings?: MarkdownHeading[];
 }
 
-const { post } = Astro.props;
+const { post, headings = [] } = Astro.props;
 const {
   title,
   description,
@@ -142,15 +142,11 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
 
         <SocialShare title={title} url={canonicalUrl} />
 
+        <TableOfContents headings={headings} />
+
         <div class="post-body">
           <slot />
         </div>
-
-        <SeoCalculator />
-
-        <RichMaterialCard />
-
-        <NewsletterBox />
 
         <AuthorBioCard
           author={author}
@@ -441,8 +437,7 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
     line-height: 1.2;
     color: var(--color-text-main);
     margin: 52px 0 20px;
-    border-left: 3px solid var(--color-text-main);
-    padding-left: 16px;
+    scroll-margin-top: 100px;
   }
 
   .post-body :global(h3) {
@@ -452,6 +447,7 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
     line-height: 1.25;
     color: var(--color-text-main);
     margin: 36px 0 16px;
+    scroll-margin-top: 100px;
   }
 
   .post-body :global(h4) {
@@ -460,6 +456,7 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
     font-weight: normal;
     color: var(--color-text-main);
     margin: 28px 0 12px;
+    scroll-margin-top: 100px;
   }
 
   .post-body :global(p) {
