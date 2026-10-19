@@ -87,8 +87,17 @@ const driftWallItems = [
 
     <div class="hero-bottom">
       <div class="hero-main">
-        <h1 class="hero-title">
-          Frontend<br class="hero-title-break" /> <span class="italic">D</span>eveloper
+        <h1 class="hero-title" aria-label="UX/UI Designer e Frontend Developer">
+          <span class="hero-title-rotator">
+            <span class="hero-title-slide is-active">
+              <span class="hero-title-line">UX/UI</span>
+              <span class="hero-title-line">Designer</span>
+            </span>
+            <span class="hero-title-slide">
+              <span class="hero-title-line">Frontend</span>
+              <span class="hero-title-line">Developer</span>
+            </span>
+          </span>
         </h1>
         <p class="hero-bio">
           Levo ideias do Figma ao código, criando interfaces modernas,
@@ -411,8 +420,90 @@ const driftWallItems = [
     padding-top: 64px;
   }
 
-  .hero-title-break {
-    display: none;
+  .hero-title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero-title-rotator {
+    display: inline-grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    align-items: center;
+    justify-items: center;
+    vertical-align: top;
+    position: relative;
+  }
+
+  .hero-title-slide {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 0;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+    visibility: hidden;
+    transition: none;
+    will-change: transform, opacity, filter;
+  }
+
+  .hero-title-slide.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+    pointer-events: auto;
+    user-select: auto;
+    visibility: visible;
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-title-slide.is-leaving {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0);
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+    visibility: hidden;
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title-slide {
+      transform: none !important;
+      filter: none !important;
+    }
+    .hero-title-slide.is-active,
+    .hero-title-slide.is-leaving {
+      transition: opacity 0.3s ease !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+
+  @media (min-width: 1101px) and (max-width: 1440px),
+         (min-width: 1101px) and (max-height: 850px) and (max-width: 1536px) {
+    .hero-title-line {
+      display: inline-block;
+    }
+
+    .hero-title-slide {
+      flex-direction: row;
+      column-gap: 0.28em;
+      white-space: nowrap;
+    }
   }
 
   .hero-bio {
@@ -689,8 +780,13 @@ const driftWallItems = [
       line-height: 1.0;
     }
 
-    .hero-title-break {
-      display: inline;
+    .hero-title-slide {
+      flex-direction: column;
+      white-space: normal;
+    }
+
+    .hero-title-line {
+      display: block;
     }
 
     .hero-bio {
@@ -726,5 +822,69 @@ const driftWallItems = [
     btn.style.setProperty("--arrShift", arrShift + "px");
     btn.style.setProperty("--txtShift", -txtShift + "px");
   };
+
+  const setupTitleRotator = () => {
+    const rotator = document.querySelector(".hero-title-rotator");
+    if (!rotator) return;
+
+    const slides = Array.from(
+      rotator.querySelectorAll(".hero-title-slide")
+    ) as HTMLElement[];
+    if (slides.length < 2) return;
+
+    let currentIndex = slides.findIndex((slide) =>
+      slide.classList.contains("is-active")
+    );
+    if (currentIndex === -1) {
+      currentIndex = 0;
+      slides[0].classList.add("is-active");
+    }
+
+    let isTransitioning = false;
+    let intervalId: number | undefined;
+
+    const advanceSlide = () => {
+      if (document.hidden || isTransitioning) return;
+      isTransitioning = true;
+
+      const currentSlide = slides[currentIndex];
+      currentIndex = (currentIndex + 1) % slides.length;
+      const nextSlide = slides[currentIndex];
+
+      currentSlide.classList.remove("is-active");
+      currentSlide.classList.add("is-leaving");
+
+      nextSlide.classList.add("is-active");
+
+      window.setTimeout(() => {
+        currentSlide.classList.remove("is-leaving");
+        isTransitioning = false;
+      }, 700);
+    };
+
+    const startInterval = () => {
+      if (intervalId !== undefined) return;
+      intervalId = window.setInterval(advanceSlide, 3400);
+    };
+
+    const stopInterval = () => {
+      if (intervalId !== undefined) {
+        window.clearInterval(intervalId);
+        intervalId = undefined;
+      }
+    };
+
+    startInterval();
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopInterval();
+      } else {
+        startInterval();
+      }
+    });
+  };
+
   setupHeroBtn();
+  setupTitleRotator();
 </script>

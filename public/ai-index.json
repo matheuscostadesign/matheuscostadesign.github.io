@@ -1,76 +1,12 @@
 {
   "version": "1.0",
-  "generated": "2026-09-11T12:21:27.307Z",
+  "generated": "2026-10-19T13:54:51.156Z",
   "site": {
     "title": "Matheus Costa - UX/UI Designer e Desenvolvedor Front-end",
     "description": "UX/UI Designer e Desenvolvedor Front-end em São José do Rio Preto/SP. Sites, landing pages e e-commerces com estratégia, estética e clareza.",
     "url": "https://matheuscostadesign.github.io"
   },
   "entries": [
-    {
-      "id": "02c69ee6698e55c0",
-      "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
-      "title": "As melhores bibliotecas de UI para React Native em 2026 (Part 4)",
-      "content": "<a href=\"https://www.applighter.com/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/applighter.png\" alt=\"Página oficial do kit de UI e boilerplates AppLighter\" />\n</a>\n\nO **AppLighter** é uma solução completa voltada para desenvolvedores e fundadores que precisam acelerar o ciclo de entrega de aplicativos.\n\nCombinando um kit abrangente de componentes de UI com telas pré-desenhadas (onboarding, autenticação, checkout, perfil e feeds), o AppLighter elimina centenas de horas de trabalho repetitivo no desenvolvimento de interfaces mobile.\n\n### Principais Destaques do AppLighter\n\n- **Telas Prontas para Produção**: Telas completas de cadastro, planos de assinatura, configurações e perfis.\n- **Foco em Conversão e UX**: Telas desenhadas com base nas melhores práticas de retenção e experiência de usuário.\n- **Setup Rápido com Expo**: Compatível diretamente com os padrões mais recentes do Expo e TypeScript.\n\n## 7) [HeroUI Native](https://heroui.com/en/docs/native/getting-started)\n\n<a href=\"https://heroui.com/en/docs/native/getting-started\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/heroui-native.png\" alt=\"Documentação oficial da biblioteca HeroUI Native\" />\n</a>\n\nO **HeroUI Native** (a evolução para mobile do NextUI) traz para o React Native uma das estéticas visuais mais aclamadas da web moderna.\n\nCom componentes refinados, foco em gradientes suaves, tipografia expressiva e microinterações polidas, o HeroUI Native é perfeito para aplicativos modernos que desejam uma identidade marcante e visual premium.\n\n### Principais Destaques do HeroUI Native\n\n- **Estética Contemporânea**: Componentes com bordas refinadas, sombras suaves e estados de foco muito bem trabalhados.\n- **Acessibilidade Embutida**: Totalmente compatível com as diretrizes de navegação e leitores de tela.\n- **Personalização Dinâmica**: Facilidade para configurar paletas de cores, raios de borda e temas personalizados.\n\n## 8) [Uniwind](https://uniwind.dev/)",
-      "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-      "keywords": [
-        "native",
-        "para",
-        "react",
-        "https",
-        "componentes",
-        "nativewind",
-        "expo",
-        "2026",
-        "principais",
-        "href"
-      ],
-      "metadata": {
-        "title": "As melhores bibliotecas de UI para React Native em 2026",
-        "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-        "slug": "melhores-bibliotecas-ui-react-native-mobile-2026",
-        "author": "Matheus Costa",
-        "categories": "Mobile",
-        "image": "/assets/images/posts/2026/09/melhores-bibliotecas-ui-react-native.png",
-        "imageCaption": "As principais bibliotecas de UI e Design Systems para acelerar o desenvolvimento de aplicativos com React Native e Expo em 2026.",
-        "comments": "true",
-        "chunkIndex": 3,
-        "totalChunks": 8,
-        "sourcePath": "blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md"
-      }
-    },
-    {
-      "id": "03ffee14907b00a4",
-      "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
-      "title": "As melhores bibliotecas de UI para React Native em 2026 (Part 3)",
-      "content": "<a href=\"https://gluestack.io/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/gluestack-ui.png\" alt=\"Página inicial do gluestack-ui\" />\n</a>\n\nO **gluestack-ui** é o sucessor oficial do renomado NativeBase, totalmente reescrito do zero para resolver problemas de desempenho histórico e oferecer suporte nativo universal (Mobile e Web).\n\nEle combina a filosofia de componentes _headless_ acessíveis com a agilidade do **NativeWind (Tailwind CSS)** ou seu próprio motor de estilos, permitindo criar Design Systems altamente customizáveis e extremamente leves.\n\n### Principais Destaques do gluestack-ui\n\n- **Arquitetura Universal**: Funciona perfeitamente em React Native, Expo e Next.js/React DOM.\n- **Alta Performance**: Zero tempo de execução em estilos pesados, aproveitando Tailwind e CSS pré-compilado.\n- **Arquitetura Headless**: Separação total entre lógica de acessibilidade e apresentação visual.\n\n## 5) [BNA UI](https://ui.ahmedbna.com/)\n\n<a href=\"https://ui.ahmedbna.com/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/bna-ui.png\" alt=\"Página inicial da biblioteca BNA UI para React Native\" />\n</a>\n\nInspirado no consagrado padrão estabelecido pelo shadcn/ui na web, o **BNA UI** traz o conceito de **código aberto copiável (_copy & paste components_)** para o React Native.\n\nEm vez de instalar uma dependência monolítica que você não controla, o BNA UI fornece os componentes diretamente no seu repositório com NativeWind e Lucide Icons, permitindo alterar qualquer linha de estilo ou lógica sem depender de atualizações externas.\n\n### Principais Destaques do BNA UI\n\n- **Controle Total do Código**: Os componentes residem na sua pasta `components/ui`, sem travas de pacotes externos.\n- **Baseado em Tailwind CSS (NativeWind)**: Classes utilitárias padronizadas e fáceis de estilizar no celular.\n- **Zero Bloatware**: Seu bundle final só inclui exatamente o que você utiliza.\n\n## 6) [AppLighter](https://www.applighter.com/)",
-      "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-      "keywords": [
-        "native",
-        "para",
-        "react",
-        "https",
-        "componentes",
-        "nativewind",
-        "expo",
-        "2026",
-        "principais",
-        "href"
-      ],
-      "metadata": {
-        "title": "As melhores bibliotecas de UI para React Native em 2026",
-        "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-        "slug": "melhores-bibliotecas-ui-react-native-mobile-2026",
-        "author": "Matheus Costa",
-        "categories": "Mobile",
-        "image": "/assets/images/posts/2026/09/melhores-bibliotecas-ui-react-native.png",
-        "imageCaption": "As principais bibliotecas de UI e Design Systems para acelerar o desenvolvimento de aplicativos com React Native e Expo em 2026.",
-        "comments": "true",
-        "chunkIndex": 2,
-        "totalChunks": 8,
-        "sourcePath": "blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md"
-      }
-    },
     {
       "id": "06f0a0748173f89f",
       "url": "https://matheuscostadesign.github.io/blog\\2023\\05\\2023-05-01-libs-frontend",
@@ -234,38 +170,6 @@
       }
     },
     {
-      "id": "33b016955af532b8",
-      "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
-      "title": "As melhores bibliotecas de UI para React Native em 2026 (Part 8)",
-      "content": "A escolha da biblioteca certa depende diretamente dos requisitos técnicos, do prazo de entrega e do estilo visual desejado:\n\n1. **Para fidelidade 100% nativa e performance máxima**: Opte por **Expo UI** ou **NativeWind UI**.\n2. **Para quem ama Tailwind CSS e controle absoluto do código**: Escolha **BNA UI**, **NativeWind**, **gluestack-ui** ou **Uniwind**.\n3. **Para projetos universais de altíssima performance (Web + Mobile)**: Vá de **Tamagui**.\n4. **Para apps corporativos com acessibilidade rígida**: Escolha **React Native Paper**.\n5. **Para interfaces visuais ricas, efeitos e animações marcantes**: Opte por **Reactix** ou **HeroUI Native**.\n6. **Para estabilidade clássica e simplicidade de setup**: Utilize **React Native Elements**.\n7. **Para lançar produtos e MVPs em tempo recorde**: Aproveite o ecossistema do **AppLighter** ou **React Native UI DevKit**.\n\n## Conclusão\n\nO ecossistema mobile em 2026 oferece maturidade sem precedentes para desenvolvedores React Native. A transição definitiva para ferramentas que respeitam a performance nativa e oferecem flexibilidade via utilitários simplificou a criação de aplicativos bonitos, acessíveis e rápidos.\n\nAvalie a escala do seu time, a complexidade do Design System e escolha a biblioteca que melhor impulsiona a velocidade e a qualidade da sua entrega.",
-      "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-      "keywords": [
-        "native",
-        "para",
-        "react",
-        "https",
-        "componentes",
-        "nativewind",
-        "expo",
-        "2026",
-        "principais",
-        "href"
-      ],
-      "metadata": {
-        "title": "As melhores bibliotecas de UI para React Native em 2026",
-        "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-        "slug": "melhores-bibliotecas-ui-react-native-mobile-2026",
-        "author": "Matheus Costa",
-        "categories": "Mobile",
-        "image": "/assets/images/posts/2026/09/melhores-bibliotecas-ui-react-native.png",
-        "imageCaption": "As principais bibliotecas de UI e Design Systems para acelerar o desenvolvimento de aplicativos com React Native e Expo em 2026.",
-        "comments": "true",
-        "chunkIndex": 7,
-        "totalChunks": 8,
-        "sourcePath": "blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md"
-      }
-    },
-    {
       "id": "34f5f17a4f3389c1",
       "url": "https://matheuscostadesign.github.io/blog\\2024\\06\\2024-06-05-scrcpy",
       "title": "Como espelhar celular Android no PC com scrcpy da Genymobile",
@@ -294,38 +198,6 @@
         "chunkIndex": 0,
         "totalChunks": 1,
         "sourcePath": "blog\\2024\\06\\2024-06-05-scrcpy.md"
-      }
-    },
-    {
-      "id": "395ecbeba8daeb8f",
-      "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
-      "title": "As melhores bibliotecas de UI para React Native em 2026 (Part 2)",
-      "content": "O **Reactix** é uma biblioteca moderna de componentes focada em criar interfaces mobile deslumbrantes, com forte ênfase em **animações fluidas, efeitos táteis e microinterações**.\n\nDesenvolvida para equipes que desejam um produto final com apelo visual refinado, o Reactix traz componentes interativos prontos que encantam o usuário desde o primeiro toque.\n\n### Principais Destaques do Reactix\n\n- **Animações de Alto Nível**: Integração nativa com Reanimated para transições suaves a 60/120 FPS.\n- **Design Moderno e Polido**: Cartões com profundidade, efeitos de vidro (glassmorphism), banners animados e gavetas interativas.\n- **Microinterações Táteis**: Feedback sonoro e háptico pré-configurado nos componentes principais.\n\n## 3) [React Native Paper](https://oss.callstack.com/react-native-paper/)\n\n<a href=\"https://oss.callstack.com/react-native-paper/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/react-native-paper.png\" alt=\"Página oficial do React Native Paper pela Callstack\" />\n</a>\n\nCriada e mantida pela **Callstack**, o **React Native Paper** é uma das bibliotecas mais tradicionais, estáveis e completas do ecossistema React Native, seguindo rigorosamente as diretrizes do **Material Design 3 (Material You)** do Google.\n\nÉ a escolha ideal para aplicativos corporativos, sistemas de gestão e produtos que exigem robustez, suporte a temas claros/escuros dinâmicos e conformidade estrita com padrões de acessibilidade.\n\n### Principais Destaques do React Native Paper\n\n- **Conformidade com Material Design 3**: Cores dinâmicas, elevações, botões flutuantes (FAB), barras de navegação e diálogos.\n- **Acessibilidade A11y de Primeira Linha**: Suporte nativo a leitores de tela como TalkBack (Android) e VoiceOver (iOS).\n- **Tematização Avançada**: Suporte dinâmico a modo escuro, modo claro e geração automática de paletas tonais.\n\n## 4) [gluestack-ui](https://gluestack.io/)",
-      "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-      "keywords": [
-        "native",
-        "para",
-        "react",
-        "https",
-        "componentes",
-        "nativewind",
-        "expo",
-        "2026",
-        "principais",
-        "href"
-      ],
-      "metadata": {
-        "title": "As melhores bibliotecas de UI para React Native em 2026",
-        "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-        "slug": "melhores-bibliotecas-ui-react-native-mobile-2026",
-        "author": "Matheus Costa",
-        "categories": "Mobile",
-        "image": "/assets/images/posts/2026/09/melhores-bibliotecas-ui-react-native.png",
-        "imageCaption": "As principais bibliotecas de UI e Design Systems para acelerar o desenvolvimento de aplicativos com React Native e Expo em 2026.",
-        "comments": "true",
-        "chunkIndex": 1,
-        "totalChunks": 8,
-        "sourcePath": "blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md"
       }
     },
     {
@@ -363,7 +235,7 @@
       "id": "47c97f8a5dda45d0",
       "url": "https://matheuscostadesign.github.io/blog\\2020\\09\\2020-09-01-live-server",
       "title": "Como visualizar alterações em um site ou projeto em tempo real usando o Visual Studio Code e o Live Server",
-      "content": "Essa dica irá aumentar muito a sua produtividade no momento em que estiver desenvolvendo o seu site/projeto e quiser ver as alterações em tempo real, sem a necessidade de ficar atualizando a página do navegador o tempo todo.\r\n\r\nEntão sem mais enrolações, vamos lá…\r\n\r\n## Instalação\r\n\r\n- Abra o gerenciador de Extensões do Visual Studio Code;\r\n- Pesquise por: [**Live Server**](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer);\r\n- Clique em: **Install**;\r\n- Aguarde o processo de instalação e se necessário for reinicie o VSCode;\r\n\r\n<img src=\"/assets/images/posts/2020/09/live-server-1.webp\">\r\n\r\n## Execução\r\n\r\n- Abra a pasta do seu projeto;\r\n- Na barra inferior do software selecione a opção: **Go Live**\r\n\r\n<img src=\"/assets/images/posts/2020/09/live-server-2.webp\">\r\n\r\n## Pronto!\r\n\r\nO seu navegador padrão será executado automaticamente e qualquer alteração no seu projeto será visualizada em tempo real.\r\n\r\n<img src=\"/assets/images/posts/2020/09/live-server-3.gif\">",
+      "content": "Essa dica irá aumentar muito a sua produtividade no momento em que estiver desenvolvendo o seu site/projeto e quiser ver as alterações em tempo real, sem a necessidade de ficar atualizando a página do navegador o tempo todo.\n\nEntão sem mais enrolações, vamos lá…\n\n## Instalação\n\n- Abra o gerenciador de Extensões do Visual Studio Code;\n- Pesquise por: [**Live Server**](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer);\n- Clique em: **Install**;\n- Aguarde o processo de instalação e se necessário for reinicie o VSCode;\n\n<img src=\"/assets/images/posts/2020/09/live-server-1.webp\">\n\n## Execução\n\n- Abra a pasta do seu projeto;\n- Na barra inferior do software selecione a opção: **Go Live**\n\n<img src=\"/assets/images/posts/2020/09/live-server-2.webp\">\n\n## Pronto!\n\nO seu navegador padrão será executado automaticamente e qualquer alteração no seu projeto será visualizada em tempo real.\n\n<img src=\"/assets/images/posts/2020/09/live-server-3.gif\">",
       "description": "Essa dica irá aumentar muito a sua produtividade no momento em que estiver desenvolvendo o seu site/projeto e quiser ver as alterações em tempo real",
       "keywords": [
         "2020",
@@ -424,8 +296,8 @@
     {
       "id": "526665aa3c6a16be",
       "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
-      "title": "As melhores bibliotecas de UI para React Native em 2026 (Part 1)",
-      "content": "Criar interfaces de alta fidelidade, fluidas e acessíveis no desenvolvimento mobile exige escolher o ecossistema correto de componentes. Em 2026, o cenário de **React Native** e **Expo** amadureceu profundamente com a consolidação da Nova Arquitetura (_New Architecture_ habilitada por padrão), a ascensão do **NativeWind / Tailwind CSS**, compiladores universais ultra otimizados e abordagens modernas de componentes copiáveis.\n\nSe você está iniciando um novo aplicativo mobile ou reestruturando o Design System do seu app, este guia reúne e analisa **as 13 melhores bibliotecas de UI para React Native em 2026**.\n\n## 1) [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/)\n\n<a href=\"https://docs.expo.dev/versions/latest/sdk/ui/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/expo-ui.png\" alt=\"Página inicial e documentação da biblioteca Expo UI\" />\n</a>\n\nO **Expo UI** representa a evolução oficial do ecossistema Expo para componentes de interface integrados diretamente às APIs nativas de cada sistema operacional (iOS e Android).\n\nEm vez de emular elementos visuais inteiramente em JavaScript, o Expo UI utiliza componentes nativos do sistema (como `SwiftUI` no iOS e `Jetpack Compose` no Android) mapeados para props intuitivas no React Native.\n\n### Principais Destaques do Expo UI\n\n- **Fidelidade Nativa Absoluta**: Modais, botões, switches, context menus e seletores utilizam o comportamento padrão de cada sistema.\n- **Suporte Integrado ao Expo Router**: Perfeita integração com transições de tela, tabs e stacks nativas.\n- **Performance Superior**: Renderização direta na thread nativa, eliminando travamentos de ponte e renderizações desnecessárias.\n\n## 2) [Reactix](https://www.reacticx.com/)\n\n<a href=\"https://www.reacticx.com/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/reactix.png\" alt=\"Página inicial da biblioteca Reactix para React Native\" />\n</a>",
+      "title": "As melhores bibliotecas de UI para React Native em 2026",
+      "content": "Criar interfaces de alta fidelidade, fluidas e acessíveis no desenvolvimento mobile exige escolher o ecossistema correto de componentes. Em 2026, o cenário de **React Native** e **Expo** amadureceu profundamente com a consolidação da Nova Arquitetura (_New Architecture_ habilitada por padrão), a ascensão do **NativeWind / Tailwind CSS**, compiladores universais ultra otimizados e abordagens modernas de componentes copiáveis.\r\n\r\nSe você está iniciando um novo aplicativo mobile ou reestruturando o Design System do seu app, este guia reúne e analisa **as 13 melhores bibliotecas de UI para React Native em 2026**.\r\n\r\n## 1) [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/)\r\n\r\n<a href=\"https://docs.expo.dev/versions/latest/sdk/ui/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/expo-ui.png\" alt=\"Página inicial e documentação da biblioteca Expo UI\" />\r\n</a>\r\n\r\nO **Expo UI** representa a evolução oficial do ecossistema Expo para componentes de interface integrados diretamente às APIs nativas de cada sistema operacional (iOS e Android).\r\n\r\nEm vez de emular elementos visuais inteiramente em JavaScript, o Expo UI utiliza componentes nativos do sistema (como `SwiftUI` no iOS e `Jetpack Compose` no Android) mapeados para props intuitivas no React Native.\r\n\r\n### Principais Destaques do Expo UI\r\n\r\n- **Fidelidade Nativa Absoluta**: Modais, botões, switches, context menus e seletores utilizam o comportamento padrão de cada sistema.\r\n- **Suporte Integrado ao Expo Router**: Perfeita integração com transições de tela, tabs e stacks nativas.\r\n- **Performance Superior**: Renderização direta na thread nativa, eliminando travamentos de ponte e renderizações desnecessárias.\r\n\r\n## 2) [Reactix](https://www.reacticx.com/)\r\n\r\n<a href=\"https://www.reacticx.com/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/reactix.png\" alt=\"Página inicial da biblioteca Reactix para React Native\" />\r\n</a>\r\n\r\nO **Reactix** é uma biblioteca moderna de componentes focada em criar interfaces mobile deslumbrantes, com forte ênfase em **animações fluidas, efeitos táteis e microinterações**.\r\n\r\nDesenvolvida para equipes que desejam um produto final com apelo visual refinado, o Reactix traz componentes interativos prontos que encantam o usuário desde o primeiro toque.\r\n\r\n### Principais Destaques do Reactix\r\n\r\n- **Animações de Alto Nível**: Integração nativa com Reanimated para transições suaves a 60/120 FPS.\r\n- **Design Moderno e Polido**: Cartões com profundidade, efeitos de vidro (glassmorphism), banners animados e gavetas interativas.\r\n- **Microinterações Táteis**: Feedback sonoro e háptico pré-configurado nos componentes principais.\r\n\r\n## 3) [React Native Paper](https://oss.callstack.com/react-native-paper/)\r\n\r\n<a href=\"https://oss.callstack.com/react-native-paper/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/react-native-paper.png\" alt=\"Página oficial do React Native Paper pela Callstack\" />\r\n</a>\r\n\r\nCriada e mantida pela **Callstack**, o **React Native Paper** é uma das bibliotecas mais tradicionais, estáveis e completas do ecossistema React Native, seguindo rigorosamente as diretrizes do **Material Design 3 (Material You)** do Google.\r\n\r\nÉ a escolha ideal para aplicativos corporativos, sistemas de gestão e produtos que exigem robustez, suporte a temas claros/escuros dinâmicos e conformidade estrita com padrões de acessibilidade.\r\n\r\n### Principais Destaques do React Native Paper\r\n\r\n- **Conformidade com Material Design 3**: Cores dinâmicas, elevações, botões flutuantes (FAB), barras de navegação e diálogos.\r\n- **Acessibilidade A11y de Primeira Linha**: Suporte nativo a leitores de tela como TalkBack (Android) e VoiceOver (iOS).\r\n- **Tematização Avançada**: Suporte dinâmico a modo escuro, modo claro e geração automática de paletas tonais.\r\n\r\n## 4) [gluestack-ui](https://gluestack.io/)\r\n\r\n<a href=\"https://gluestack.io/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/gluestack-ui.png\" alt=\"Página inicial do gluestack-ui\" />\r\n</a>\r\n\r\nO **gluestack-ui** é o sucessor oficial do renomado NativeBase, totalmente reescrito do zero para resolver problemas de desempenho histórico e oferecer suporte nativo universal (Mobile e Web).\r\n\r\nEle combina a filosofia de componentes _headless_ acessíveis com a agilidade do **NativeWind (Tailwind CSS)** ou seu próprio motor de estilos, permitindo criar Design Systems altamente customizáveis e extremamente leves.\r\n\r\n### Principais Destaques do gluestack-ui\r\n\r\n- **Arquitetura Universal**: Funciona perfeitamente em React Native, Expo e Next.js/React DOM.\r\n- **Alta Performance**: Zero tempo de execução em estilos pesados, aproveitando Tailwind e CSS pré-compilado.\r\n- **Arquitetura Headless**: Separação total entre lógica de acessibilidade e apresentação visual.\r\n\r\n## 5) [BNA UI](https://ui.ahmedbna.com/)\r\n\r\n<a href=\"https://ui.ahmedbna.com/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/bna-ui.png\" alt=\"Página inicial da biblioteca BNA UI para React Native\" />\r\n</a>\r\n\r\nInspirado no consagrado padrão estabelecido pelo shadcn/ui na web, o **BNA UI** traz o conceito de **código aberto copiável (_copy & paste components_)** para o React Native.\r\n\r\nEm vez de instalar uma dependência monolítica que você não controla, o BNA UI fornece os componentes diretamente no seu repositório com NativeWind e Lucide Icons, permitindo alterar qualquer linha de estilo ou lógica sem depender de atualizações externas.\r\n\r\n### Principais Destaques do BNA UI\r\n\r\n- **Controle Total do Código**: Os componentes residem na sua pasta `components/ui`, sem travas de pacotes externos.\r\n- **Baseado em Tailwind CSS (NativeWind)**: Classes utilitárias padronizadas e fáceis de estilizar no celular.\r\n- **Zero Bloatware**: Seu bundle final só inclui exatamente o que você utiliza.\r\n\r\n## 6) [AppLighter](https://www.applighter.com/)\r\n\r\n<a href=\"https://www.applighter.com/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/applighter.png\" alt=\"Página oficial do kit de UI e boilerplates AppLighter\" />\r\n</a>\r\n\r\nO **AppLighter** é uma solução completa voltada para desenvolvedores e fundadores que precisam acelerar o ciclo de entrega de aplicativos.\r\n\r\nCombinando um kit abrangente de componentes de UI com telas pré-desenhadas (onboarding, autenticação, checkout, perfil e feeds), o AppLighter elimina centenas de horas de trabalho repetitivo no desenvolvimento de interfaces mobile.\r\n\r\n### Principais Destaques do AppLighter\r\n\r\n- **Telas Prontas para Produção**: Telas completas de cadastro, planos de assinatura, configurações e perfis.\r\n- **Foco em Conversão e UX**: Telas desenhadas com base nas melhores práticas de retenção e experiência de usuário.\r\n- **Setup Rápido com Expo**: Compatível diretamente com os padrões mais recentes do Expo e TypeScript.\r\n\r\n## 7) [HeroUI Native](https://heroui.com/en/docs/native/getting-started)\r\n\r\n<a href=\"https://heroui.com/en/docs/native/getting-started\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/heroui-native.png\" alt=\"Documentação oficial da biblioteca HeroUI Native\" />\r\n</a>\r\n\r\nO **HeroUI Native** (a evolução para mobile do NextUI) traz para o React Native uma das estéticas visuais mais aclamadas da web moderna.\r\n\r\nCom componentes refinados, foco em gradientes suaves, tipografia expressiva e microinterações polidas, o HeroUI Native é perfeito para aplicativos modernos que desejam uma identidade marcante e visual premium.\r\n\r\n### Principais Destaques do HeroUI Native\r\n\r\n- **Estética Contemporânea**: Componentes com bordas refinadas, sombras suaves e estados de foco muito bem trabalhados.\r\n- **Acessibilidade Embutida**: Totalmente compatível com as diretrizes de navegação e leitores de tela.\r\n- **Personalização Dinâmica**: Facilidade para configurar paletas de cores, raios de borda e temas personalizados.\r\n\r\n## 8) [Uniwind](https://uniwind.dev/)\r\n\r\n<a href=\"https://uniwind.dev/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/uniwind.png\" alt=\"Página inicial do projeto Uniwind\" />\r\n</a>\r\n\r\nO **Uniwind** é uma biblioteca focada em trazer a produtividade máxima do Tailwind CSS para o ecossistema universal de aplicações React Native e Web.\r\n\r\nCom foco em zero sobrecarga de runtime e renderização previsível, o Uniwind atua como uma fundação robusta para projetos que compartilham código entre navegadores, iOS e Android.\r\n\r\n### Principais Destaques do Uniwind\r\n\r\n- **Suporte Multiplataforma Real**: Mesma sintaxe de classes utilitárias no celular e na web.\r\n- **Excelente Eficiência de Build**: Processamento rápido das classes utilitárias com mínimo impacto no tamanho do aplicativo.\r\n- **Fácil Integração**: Funciona de maneira descomplicada em projetos Expo e Bare React Native.\r\n\r\n## 9) [NativeWind](https://www.nativewind.dev/)\r\n\r\n<a href=\"https://www.nativewind.dev/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/nativewind.png\" alt=\"Página oficial do NativeWind para Tailwind CSS no React Native\" />\r\n</a>\r\n\r\nO **NativeWind** revolucionou a forma como estilizamos aplicações React Native, trazendo o padrão global do **Tailwind CSS** para os componentes nativos de forma totalmente transparente e de alta velocidade.\r\n\r\nNa sua versão mais recente, o NativeWind oferece suporte aprimorado a seletores, modo escuro automático, variantes de estado e estilos dinâmicos sem gargalos de ponte nativa.\r\n\r\n### Principais Destaques do NativeWind\r\n\r\n- **Padrão da Indústria**: Se você já conhece Tailwind CSS na web, seu aprendizado para mobile é instantâneo.\r\n- **Suporte Nativo a Variantes**: Estados como `active:`, `focus:`, `dark:` e tamanhos de tela com breakpoints responsivos.\r\n- **Compatibilidade Universal**: Funciona harmoniosamente com a grande maioria dos kits de componentes headless do mercado.\r\n\r\n## 10) [NativeWind UI](https://nativewindui.com/)\r\n\r\n<a href=\"https://nativewindui.com/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/nativewindui.png\" alt=\"Página oficial do NativeWind UI\" />\r\n</a>\r\n\r\nO **NativeWind UI** é um conjunto primoroso de componentes pré-construídos que combinam o visual nativo das diretrizes do iOS (Human Interface Guidelines) e Android (Material) com a flexibilidade das classes do NativeWind.\r\n\r\nEle permite que você utilize a agilidade do Tailwind CSS enquanto mantém elementos visuais com comportamento e aparência 100% autênticos de cada plataforma.\r\n\r\n### Principais Destaques do NativeWind UI\r\n\r\n- **Componentes Nativos Adaptativos**: Elementos que adotam automaticamente a estética do iOS no iPhone e do Material no Android.\r\n- **Modelo Copy & Paste**: Você copia os componentes diretamente para a sua base de código, garantindo total liberdade de alteração.\r\n- **Totalmente Tipado em TypeScript**: Autocomplete e segurança em tempo de desenvolvimento.\r\n\r\n## 11) [Tamagui](https://tamagui.dev/)\r\n\r\n<a href=\"https://tamagui.dev/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/tamagui.png\" alt=\"Página inicial do Tamagui e sistema universal de design\" />\r\n</a>\r\n\r\nO **Tamagui** é um dos projetos mais ambiciosos e avançados do ecossistema React Native, combinando um conjunto robusto de componentes com um **compilador de otimização estática**.\r\n\r\nEle analisa seus componentes em tempo de build e extrai os estilos para regras puras e otimizadas, entregando a performance de folhas de estilo nativas com o poder de uma API flexível de design system.\r\n\r\n### Principais Destaques do Tamagui\r\n\r\n- **Compilador Otimizador**: Extrai propriedades em tempo de compilação, reduzindo o custo de execução no JavaScript.\r\n- **Universalidade Extrema**: Código verdadeiramente unificado entre Web (SSR / Next.js) e Mobile (Expo / React Native).\r\n- **Sistema Tipado de Temas**: Suporte a tokens, subtemas aninhados e transições de cores com tipagem rigorosa.\r\n\r\n## 12) [React Native Elements](https://reactnativeelements.com/)\r\n\r\n<a href=\"https://reactnativeelements.com/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/react-native-elements.png\" alt=\"Página inicial da biblioteca React Native Elements\" />\r\n</a>\r\n\r\nO **React Native Elements** é um dos pacotes de componentes de código aberto mais consagrados e consolidados da comunidade React Native.\r\n\r\nVoltado para a simplicidade e consistência, ele oferece um conjunto pronto de botões, avatares, barras de busca, listas e caixas de diálogo com suporte a temas e personalização direta por props.\r\n\r\n### Principais Destaques do React Native Elements\r\n\r\n- **Comunidade Sólida e Estabilidade**: Anos de manutenção contínua, documentação vasta e estabilidade em produção.\r\n- **Fácil de Começar**: Curva de aprendizado muito baixa para iniciantes no desenvolvimento móvel.\r\n- **Variedade Extensa de Componentes**: Cobre praticamente todas as necessidades básicas de interface de um app.\r\n\r\n## 13) [React Native UI DevKit](https://reactnativeuidevkit.com/)\r\n\r\n<a href=\"https://reactnativeuidevkit.com/\" target=\"_blank\">\r\n  <img src=\"/assets/images/posts/2026/09/react-native-ui-devkit.png\" alt=\"Página oficial do React Native UI DevKit\" />\r\n</a>\r\n\r\nO **React Native UI DevKit** é uma suíte moderna pensada para agilizar a criação de telas e prototipagem no ecossistema React Native e Expo.\r\n\r\nCom componentes bem estruturados e padrões visuais limpos, ele serve tanto para quem quer montar interfaces rapidamente quanto para equipes que precisam de uma base modular para seus aplicativos.\r\n\r\n### Principais Destaques do React Native UI DevKit\r\n\r\n- **Foco em Produtividade**: Componentes pré-configurados para acelerar a montagem de layouts complexos.\r\n- **Arquitetura Descomplicada**: Integração suave com projetos modernos sem exigir configurações complexas de build.\r\n- **Design Clean**: Elementos com visual neutro e profissional, fáceis de adaptar à identidade de qualquer marca.\r\n\r\n## Como escolher a biblioteca de UI ideal para o seu projeto?\r\n\r\nA escolha da biblioteca certa depende diretamente dos requisitos técnicos, do prazo de entrega e do estilo visual desejado:\r\n\r\n1. **Para fidelidade 100% nativa e performance máxima**: Opte por **Expo UI** ou **NativeWind UI**.\r\n2. **Para quem ama Tailwind CSS e controle absoluto do código**: Escolha **BNA UI**, **NativeWind**, **gluestack-ui** ou **Uniwind**.\r\n3. **Para projetos universais de altíssima performance (Web + Mobile)**: Vá de **Tamagui**.\r\n4. **Para apps corporativos com acessibilidade rígida**: Escolha **React Native Paper**.\r\n5. **Para interfaces visuais ricas, efeitos e animações marcantes**: Opte por **Reactix** ou **HeroUI Native**.\r\n6. **Para estabilidade clássica e simplicidade de setup**: Utilize **React Native Elements**.\r\n7. **Para lançar produtos e MVPs em tempo recorde**: Aproveite o ecossistema do **AppLighter** ou **React Native UI DevKit**.\r\n\r\n## Conclusão\r\n\r\nO ecossistema mobile em 2026 oferece maturidade sem precedentes para desenvolvedores React Native. A transição definitiva para ferramentas que respeitam a performance nativa e oferecem flexibilidade via utilitários simplificou a criação de aplicativos bonitos, acessíveis e rápidos.\r\n\r\nAvalie a escala do seu time, a complexidade do Design System e escolha a biblioteca que melhor impulsiona a velocidade e a qualidade da sua entrega.",
       "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
       "keywords": [
         "native",
@@ -449,7 +321,7 @@
         "imageCaption": "As principais bibliotecas de UI e Design Systems para acelerar o desenvolvimento de aplicativos com React Native e Expo em 2026.",
         "comments": "true",
         "chunkIndex": 0,
-        "totalChunks": 8,
+        "totalChunks": 1,
         "sourcePath": "blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md"
       }
     },
@@ -488,7 +360,7 @@
       "id": "70aeaf6b56faa2d6",
       "url": "https://matheuscostadesign.github.io/blog\\2023\\09\\2023-09-15-bg-css",
       "title": "Como remover o fundo de uma imagem com CSS",
-      "content": "## Imagens com fundo transparente no CSS\r\n\r\n- Sabia que é possível remover o fundo de uma imagem via código CSS?\r\n- Basta adicionar a propriedade `“mix-blend-mode”` como `“multiply”`\r\n- Veja o exemplo abaixo:\r\n\r\n## HTML\r\n\r\n```html\r\n<img src=\"/assets/logo.png\" class=\"logo\" />\r\n```\r\n\r\n## CSS\r\n\r\n```css\r\n.logo {\r\n  mix-blend-mode: multiply;\r\n}\r\n```\r\n\r\n## React\r\n\r\n- Essa solução é viável para quem precisa ter um controle da imagem **tanto em temas claros, quanto em temas escuros** (_dark/light mode_).\r\n- Nesse exemplo abaixo a ideia era que **a imagem permanecesse com suas cores originais no modo claro e que no modo escuro fosse aplicado a transparência nas partes brancas da imagem e que todo seu conteúdo fosse alterado para a cor branca.**\r\n- Veja abaixo o exemplo:\r\n\r\n```tsx\r\n<Box\r\n  sx={\r\n    mixBlendMode: themeName === \"dark\" ? \"plus-lighter\" : \"multiply\",\r\n  }\r\n>\r\n  <img\r\n    src={img}\r\n    width={props.width}\r\n    height={props.height}\r\n    style={\r\n      filter:\r\n        themeName === \"dark\"\r\n          ? \"grayscale(1) contrast(1) invert(1) brightness(130%)\"\r\n          : \"none\",\r\n    }\r\n  />\r\n</Box>\r\n```\r\n\r\n> _Observações:_\r\n\r\n- O componente React está envolvido uma [Box do MUI](https://mui.com/material-ui/react-box/), mas poderia ser uma `div` com `style`.\r\n- Quanto maior o brilho `brightness` mais a imagem fica branca;\r\n- Quanto maior o contraste `contrast` mais pixelada a imagem fica;\r\n- A chamada ao `themeName === \"dark\"` é um _context_ global do React;\r\n\r\n## Conclusão\r\n\r\n- E isso resolveu o problema! 👊\r\n- A imagem fica com suas cores originais no modo claro, porém no modo escuro é aplicada a transparência e a cor é alterada ajustada para branco em toda foto.",
+      "content": "## Imagens com fundo transparente no CSS\n\n- Sabia que é possível remover o fundo de uma imagem via código CSS?\n- Basta adicionar a propriedade `“mix-blend-mode”` como `“multiply”`\n- Veja o exemplo abaixo:\n\n## HTML\n\n```html\n<img src=\"/assets/logo.png\" class=\"logo\" />\n```\n\n## CSS\n\n```css\n.logo {\n  mix-blend-mode: multiply;\n}\n```\n\n## React\n\n- Essa solução é viável para quem precisa ter um controle da imagem **tanto em temas claros, quanto em temas escuros** (_dark/light mode_).\n- Nesse exemplo abaixo a ideia era que **a imagem permanecesse com suas cores originais no modo claro e que no modo escuro fosse aplicado a transparência nas partes brancas da imagem e que todo seu conteúdo fosse alterado para a cor branca.**\n- Veja abaixo o exemplo:\n\n```tsx\n<Box\n  sx={\n    mixBlendMode: themeName === \"dark\" ? \"plus-lighter\" : \"multiply\",\n  }\n>\n  <img\n    src={img}\n    width={props.width}\n    height={props.height}\n    style={\n      filter:\n        themeName === \"dark\"\n          ? \"grayscale(1) contrast(1) invert(1) brightness(130%)\"\n          : \"none\",\n    }\n  />\n</Box>\n```\n\n> _Observações:_\n\n- O componente React está envolvido uma [Box do MUI](https://mui.com/material-ui/react-box/), mas poderia ser uma `div` com `style`.\n- Quanto maior o brilho `brightness` mais a imagem fica branca;\n- Quanto maior o contraste `contrast` mais pixelada a imagem fica;\n- A chamada ao `themeName === \"dark\"` é um _context_ global do React;\n\n## Conclusão\n\n- E isso resolveu o problema! 👊\n- A imagem fica com suas cores originais no modo claro, porém no modo escuro é aplicada a transparência e a cor é alterada ajustada para branco em toda foto.",
       "description": "Aprenda como remover o fundo de uma imagem com CSS",
       "keywords": [
         "imagem",
@@ -637,38 +509,6 @@
         "chunkIndex": 0,
         "totalChunks": 1,
         "sourcePath": "blog\\2023\\05\\2023-05-02-comandos-bash.md"
-      }
-    },
-    {
-      "id": "88583f9ebcdd76f2",
-      "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
-      "title": "As melhores bibliotecas de UI para React Native em 2026 (Part 5)",
-      "content": "<a href=\"https://uniwind.dev/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/uniwind.png\" alt=\"Página inicial do projeto Uniwind\" />\n</a>\n\nO **Uniwind** é uma biblioteca focada em trazer a produtividade máxima do Tailwind CSS para o ecossistema universal de aplicações React Native e Web.\n\nCom foco em zero sobrecarga de runtime e renderização previsível, o Uniwind atua como uma fundação robusta para projetos que compartilham código entre navegadores, iOS e Android.\n\n### Principais Destaques do Uniwind\n\n- **Suporte Multiplataforma Real**: Mesma sintaxe de classes utilitárias no celular e na web.\n- **Excelente Eficiência de Build**: Processamento rápido das classes utilitárias com mínimo impacto no tamanho do aplicativo.\n- **Fácil Integração**: Funciona de maneira descomplicada em projetos Expo e Bare React Native.\n\n## 9) [NativeWind](https://www.nativewind.dev/)\n\n<a href=\"https://www.nativewind.dev/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/nativewind.png\" alt=\"Página oficial do NativeWind para Tailwind CSS no React Native\" />\n</a>\n\nO **NativeWind** revolucionou a forma como estilizamos aplicações React Native, trazendo o padrão global do **Tailwind CSS** para os componentes nativos de forma totalmente transparente e de alta velocidade.\n\nNa sua versão mais recente, o NativeWind oferece suporte aprimorado a seletores, modo escuro automático, variantes de estado e estilos dinâmicos sem gargalos de ponte nativa.\n\n### Principais Destaques do NativeWind\n\n- **Padrão da Indústria**: Se você já conhece Tailwind CSS na web, seu aprendizado para mobile é instantâneo.\n- **Suporte Nativo a Variantes**: Estados como `active:`, `focus:`, `dark:` e tamanhos de tela com breakpoints responsivos.\n- **Compatibilidade Universal**: Funciona harmoniosamente com a grande maioria dos kits de componentes headless do mercado.\n\n## 10) [NativeWind UI](https://nativewindui.com/)",
-      "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-      "keywords": [
-        "native",
-        "para",
-        "react",
-        "https",
-        "componentes",
-        "nativewind",
-        "expo",
-        "2026",
-        "principais",
-        "href"
-      ],
-      "metadata": {
-        "title": "As melhores bibliotecas de UI para React Native em 2026",
-        "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-        "slug": "melhores-bibliotecas-ui-react-native-mobile-2026",
-        "author": "Matheus Costa",
-        "categories": "Mobile",
-        "image": "/assets/images/posts/2026/09/melhores-bibliotecas-ui-react-native.png",
-        "imageCaption": "As principais bibliotecas de UI e Design Systems para acelerar o desenvolvimento de aplicativos com React Native e Expo em 2026.",
-        "comments": "true",
-        "chunkIndex": 4,
-        "totalChunks": 8,
-        "sourcePath": "blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md"
       }
     },
     {
@@ -858,38 +698,6 @@
       }
     },
     {
-      "id": "b6f0132722b5f016",
-      "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
-      "title": "As melhores bibliotecas de UI para React Native em 2026 (Part 6)",
-      "content": "<a href=\"https://nativewindui.com/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/nativewindui.png\" alt=\"Página oficial do NativeWind UI\" />\n</a>\n\nO **NativeWind UI** é um conjunto primoroso de componentes pré-construídos que combinam o visual nativo das diretrizes do iOS (Human Interface Guidelines) e Android (Material) com a flexibilidade das classes do NativeWind.\n\nEle permite que você utilize a agilidade do Tailwind CSS enquanto mantém elementos visuais com comportamento e aparência 100% autênticos de cada plataforma.\n\n### Principais Destaques do NativeWind UI\n\n- **Componentes Nativos Adaptativos**: Elementos que adotam automaticamente a estética do iOS no iPhone e do Material no Android.\n- **Modelo Copy & Paste**: Você copia os componentes diretamente para a sua base de código, garantindo total liberdade de alteração.\n- **Totalmente Tipado em TypeScript**: Autocomplete e segurança em tempo de desenvolvimento.\n\n## 11) [Tamagui](https://tamagui.dev/)\n\n<a href=\"https://tamagui.dev/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/tamagui.png\" alt=\"Página inicial do Tamagui e sistema universal de design\" />\n</a>\n\nO **Tamagui** é um dos projetos mais ambiciosos e avançados do ecossistema React Native, combinando um conjunto robusto de componentes com um **compilador de otimização estática**.\n\nEle analisa seus componentes em tempo de build e extrai os estilos para regras puras e otimizadas, entregando a performance de folhas de estilo nativas com o poder de uma API flexível de design system.\n\n### Principais Destaques do Tamagui\n\n- **Compilador Otimizador**: Extrai propriedades em tempo de compilação, reduzindo o custo de execução no JavaScript.\n- **Universalidade Extrema**: Código verdadeiramente unificado entre Web (SSR / Next.js) e Mobile (Expo / React Native).\n- **Sistema Tipado de Temas**: Suporte a tokens, subtemas aninhados e transições de cores com tipagem rigorosa.\n\n## 12) [React Native Elements](https://reactnativeelements.com/)",
-      "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-      "keywords": [
-        "native",
-        "para",
-        "react",
-        "https",
-        "componentes",
-        "nativewind",
-        "expo",
-        "2026",
-        "principais",
-        "href"
-      ],
-      "metadata": {
-        "title": "As melhores bibliotecas de UI para React Native em 2026",
-        "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-        "slug": "melhores-bibliotecas-ui-react-native-mobile-2026",
-        "author": "Matheus Costa",
-        "categories": "Mobile",
-        "image": "/assets/images/posts/2026/09/melhores-bibliotecas-ui-react-native.png",
-        "imageCaption": "As principais bibliotecas de UI e Design Systems para acelerar o desenvolvimento de aplicativos com React Native e Expo em 2026.",
-        "comments": "true",
-        "chunkIndex": 5,
-        "totalChunks": 8,
-        "sourcePath": "blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md"
-      }
-    },
-    {
       "id": "bf8546c17321300d",
       "url": "https://matheuscostadesign.github.io/blog\\2022\\02\\2022-02-18-cor-texto",
       "title": "Como alterar a cor do texto selecionado de uma página com CSS",
@@ -949,38 +757,6 @@
         "chunkIndex": 0,
         "totalChunks": 1,
         "sourcePath": "blog\\2022\\01\\2022-01-17-imagens-webp.md"
-      }
-    },
-    {
-      "id": "d45451d3c6f58783",
-      "url": "https://matheuscostadesign.github.io/blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile",
-      "title": "As melhores bibliotecas de UI para React Native em 2026 (Part 7)",
-      "content": "<a href=\"https://reactnativeelements.com/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/react-native-elements.png\" alt=\"Página inicial da biblioteca React Native Elements\" />\n</a>\n\nO **React Native Elements** é um dos pacotes de componentes de código aberto mais consagrados e consolidados da comunidade React Native.\n\nVoltado para a simplicidade e consistência, ele oferece um conjunto pronto de botões, avatares, barras de busca, listas e caixas de diálogo com suporte a temas e personalização direta por props.\n\n### Principais Destaques do React Native Elements\n\n- **Comunidade Sólida e Estabilidade**: Anos de manutenção contínua, documentação vasta e estabilidade em produção.\n- **Fácil de Começar**: Curva de aprendizado muito baixa para iniciantes no desenvolvimento móvel.\n- **Variedade Extensa de Componentes**: Cobre praticamente todas as necessidades básicas de interface de um app.\n\n## 13) [React Native UI DevKit](https://reactnativeuidevkit.com/)\n\n<a href=\"https://reactnativeuidevkit.com/\" target=\"_blank\">\n  <img src=\"/assets/images/posts/2026/09/react-native-ui-devkit.png\" alt=\"Página oficial do React Native UI DevKit\" />\n</a>\n\nO **React Native UI DevKit** é uma suíte moderna pensada para agilizar a criação de telas e prototipagem no ecossistema React Native e Expo.\n\nCom componentes bem estruturados e padrões visuais limpos, ele serve tanto para quem quer montar interfaces rapidamente quanto para equipes que precisam de uma base modular para seus aplicativos.\n\n### Principais Destaques do React Native UI DevKit\n\n- **Foco em Produtividade**: Componentes pré-configurados para acelerar a montagem de layouts complexos.\n- **Arquitetura Descomplicada**: Integração suave com projetos modernos sem exigir configurações complexas de build.\n- **Design Clean**: Elementos com visual neutro e profissional, fáceis de adaptar à identidade de qualquer marca.\n\n## Como escolher a biblioteca de UI ideal para o seu projeto?",
-      "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-      "keywords": [
-        "native",
-        "para",
-        "react",
-        "https",
-        "componentes",
-        "nativewind",
-        "expo",
-        "2026",
-        "principais",
-        "href"
-      ],
-      "metadata": {
-        "title": "As melhores bibliotecas de UI para React Native em 2026",
-        "description": "Guia completo com as 13 melhores bibliotecas de UI e Design Systems para React Native em 2026: Expo UI, Reactix, NativeWind, Tamagui, HeroUI Native e muito mais.",
-        "slug": "melhores-bibliotecas-ui-react-native-mobile-2026",
-        "author": "Matheus Costa",
-        "categories": "Mobile",
-        "image": "/assets/images/posts/2026/09/melhores-bibliotecas-ui-react-native.png",
-        "imageCaption": "As principais bibliotecas de UI e Design Systems para acelerar o desenvolvimento de aplicativos com React Native e Expo em 2026.",
-        "comments": "true",
-        "chunkIndex": 6,
-        "totalChunks": 8,
-        "sourcePath": "blog\\2026\\09\\2026-09-09-melhores-bibliotecas-ui-react-native-mobile.md"
       }
     },
     {
@@ -1109,7 +885,7 @@
     }
   ],
   "metadata": {
-    "totalEntries": 36,
+    "totalEntries": 29,
     "generator": "aeo.js",
     "generatorUrl": "https://aeojs.org",
     "embedding": {
