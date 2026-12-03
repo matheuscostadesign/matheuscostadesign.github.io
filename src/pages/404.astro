@@ -1,0 +1,126 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Página não encontrada (404) - Matheus Costa"
+  description="A página solicitada não foi encontrada. Explore os artigos do blog, o Roadmap Completo de Engenharia de IA ou retorne para a página inicial."
+  robots="noindex, follow"
+>
+  <main class="not-found-main">
+    <section class="not-found-card">
+      <span class="not-found-code">ERRO 404</span>
+      <h1 class="not-found-title">Página não encontrada</h1>
+      <p class="not-found-description">
+        O endereço acessado pode ter sido movido ou não existe mais. Você pode
+        explorar o blog técnico, acessar o Roadmap de Forward Deployed Engineer
+        em IA ou voltar para a página inicial.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="nf-btn nf-btn--primary">Ir para a Home</a>
+        <a href="/blog" class="nf-btn nf-btn--secondary">Explorar o Blog</a>
+        <a
+          href="/blog/roadmap-forward-deployed-engineer-ia"
+          class="nf-btn nf-btn--secondary"
+        >
+          Roadmap FDE em IA
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .not-found-main {
+    min-height: 75vh;
+    background: radial-gradient(
+      120% 90% at 50% 0%,
+      var(--color-bg-surface) 0%,
+      var(--color-bg-main) 60%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(120px, 12vw, 160px) var(--spacing-container-px)
+      var(--spacing-section-py);
+  }
+
+  .not-found-card {
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 24px;
+    padding: clamp(32px, 5vw, 56px);
+  }
+
+  .not-found-code {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    letter-spacing: 0.28em;
+    color: var(--color-text-dimmed);
+    margin-bottom: 16px;
+  }
+
+  .not-found-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: normal;
+    line-height: 1.1;
+    color: var(--color-text-main);
+    margin: 0 0 18px;
+  }
+
+  .not-found-description {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0 0 32px;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .nf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .nf-btn--primary {
+    background: var(--color-text-main);
+    color: var(--color-bg-main);
+    border: 1px solid var(--color-text-main);
+  }
+
+  .nf-btn--secondary {
+    background: var(--color-bg-elevated);
+    color: var(--color-text-main);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .nf-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border-hover);
+  }
+</style>

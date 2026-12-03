@@ -1,25 +1,46 @@
 ---
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import { AUTHOR_SAME_AS, SITE_URL, getAbsoluteUrl } from "../lib/blog";
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   keywords?: string;
+  type?: "website" | "article";
+  robots?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
+  markdownAlternate?: string;
+  prevUrl?: string;
+  nextUrl?: string;
 }
 
 const {
   title = "Matheus Costa - UX/UI Designer e Desenvolvedor Front-end",
   description = "Web designer e desenvolvedor front-end em São José do Rio Preto/SP. Criação de sites profissionais, landing pages e e-commerces para pequenas empresas, clínicas, lojas e escritórios. Orçamento no WhatsApp.",
   image = "/assets/ogimage.webp",
-  keywords = "criação de sites rio preto, web designer rio preto, site profissional são josé do rio preto, desenvolvimento de site rio preto, agência de web design rio preto, landing page profissional rio preto, site para pequenas empresas rio preto, criar site para clínica rio preto, criar site para loja rio preto, criar site para escritório rio preto, quanto custa um site rio preto, web designer são josé do rio preto",
+  keywords,
+  type = "website",
+  robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  publishedTime,
+  modifiedTime,
+  author = "Matheus Costa",
+  section,
+  markdownAlternate,
+  prevUrl,
+  nextUrl,
 } = Astro.props;
 
 const canonicalURL = new URL(
   Astro.url.pathname,
-  Astro.site || "https://matheuscostadesign.github.io",
+  Astro.site || SITE_URL,
 );
+const absoluteImage = getAbsoluteUrl(image);
+const ogImageUrl = getAbsoluteUrl("/assets/ogimage.webp");
 ---
 
 <!doctype html>
@@ -51,27 +72,43 @@ const canonicalURL = new URL(
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="Matheus Costa" />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="robots" content={robots} />
+    <meta name="author" content={author} />
     <meta name="theme-color" content="#050505" />
     <meta name="geo.region" content="BR-SP" />
     <meta name="geo.placename" content="São José do Rio Preto" />
     <meta name="geo.position" content="-20.8197;-49.3794" />
     <meta name="ICBM" content="-20.8197, -49.3794" />
 
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Blog Matheus Costa - RSS" href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+    {markdownAlternate && <link rel="alternate" type="text/markdown" href={markdownAlternate} />}
+    {prevUrl && <link rel="prev" href={getAbsoluteUrl(prevUrl)} />}
+    {nextUrl && <link rel="next" href={getAbsoluteUrl(nextUrl)} />}
+
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Matheus Costa" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={absoluteImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    {type === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {type === "article" && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {type === "article" && <meta property="article:author" content={author} />}
+    {type === "article" && section && <meta property="article:section" content={section} />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={absoluteImage} />
+    <meta name="twitter:image:alt" content={title} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,78 +120,85 @@ const canonicalURL = new URL(
     <script
       type="application/ld+json"
       is:inline
-      set:html={JSON.stringify([
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "Matheus Costa - Web Designer Rio Preto",
-          url: "https://matheuscostadesign.github.io",
-          potentialAction: {
-            "@type": "SearchAction",
-            target:
-              "https://matheuscostadesign.github.io/?s={search_term_string}",
-            "query-input": "required name=search_term_string",
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            name: "Matheus Costa — UX/UI Design, Front-end e Engenharia de IA",
+            url: SITE_URL,
+            inLanguage: "pt-BR",
+            publisher: {
+              "@id": `${SITE_URL}/#person`,
+            },
           },
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          "@id": "https://matheuscostadesign.github.io/#localbusiness",
-          name: "Matheus Costa - Web Design & Desenvolvimento",
-          description:
-            "Criação de sites profissionais, landing pages e e-commerces em São José do Rio Preto/SP para pequenas empresas, clínicas, lojas e escritórios.",
-          url: "https://matheuscostadesign.github.io",
-          telephone: "+55-17-99100-5132",
-          image: "https://matheuscostadesign.github.io/assets/ogimage.webp",
-          priceRange: "$$",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "São José do Rio Preto",
-            addressRegion: "SP",
-            addressCountry: "BR",
+          {
+            "@type": "Person",
+            "@id": `${SITE_URL}/#person`,
+            name: "Matheus Costa",
+            jobTitle: "UX/UI Designer e Desenvolvedor Front-end",
+            url: SITE_URL,
+            image: ogImageUrl,
+            telephone: "+55-17-99100-5132",
+            knowsAbout: [
+              "UX/UI Design",
+              "Desenvolvimento Front-end",
+              "Inteligência Artificial",
+              "Large Language Models (LLMs)",
+              "RAG",
+              "Agentes de IA",
+              "Forward Deployed Engineering",
+              "SEO Técnico",
+            ],
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "São José do Rio Preto",
+              addressRegion: "SP",
+              addressCountry: "BR",
+            },
+            sameAs: AUTHOR_SAME_AS,
           },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: -20.8197,
-            longitude: -49.3794,
+          {
+            "@type": "LocalBusiness",
+            "@id": `${SITE_URL}/#localbusiness`,
+            name: "Matheus Costa - Web Design & Desenvolvimento",
+            description:
+              "Criação de sites profissionais, landing pages e e-commerces em São José do Rio Preto/SP para pequenas empresas, clínicas, lojas e escritórios.",
+            url: SITE_URL,
+            telephone: "+55-17-99100-5132",
+            image: ogImageUrl,
+            priceRange: "$$",
+            founder: {
+              "@id": `${SITE_URL}/#person`,
+            },
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "São José do Rio Preto",
+              addressRegion: "SP",
+              addressCountry: "BR",
+            },
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: -20.8197,
+              longitude: -49.3794,
+            },
+            areaServed: [
+              { "@type": "City", name: "São José do Rio Preto" },
+              { "@type": "State", name: "São Paulo" },
+            ],
+            serviceType: [
+              "Criação de Sites",
+              "Landing Page",
+              "Web Design",
+              "Desenvolvimento Front-end",
+              "Design UI/UX",
+              "E-commerce",
+            ],
+            sameAs: AUTHOR_SAME_AS,
           },
-          areaServed: [
-            { "@type": "City", name: "São José do Rio Preto" },
-            { "@type": "State", name: "São Paulo" },
-          ],
-          serviceType: [
-            "Criação de Sites",
-            "Landing Page",
-            "Web Design",
-            "Desenvolvimento Front-end",
-            "Design UI/UX",
-            "E-commerce",
-          ],
-          sameAs: [
-            "https://www.instagram.com/matheuscosta.design/",
-            "https://linkedin.com/in/mattheuscosta",
-          ],
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Matheus Costa",
-          jobTitle: "Web Designer e Desenvolvedor Front-end",
-          url: "https://matheuscostadesign.github.io",
-          image: "https://matheuscostadesign.github.io/assets/ogimage.webp",
-          telephone: "+55-17-99100-5132",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "São José do Rio Preto",
-            addressRegion: "SP",
-            addressCountry: "BR",
-          },
-          sameAs: [
-            "https://www.instagram.com/matheuscosta.design/",
-            "https://linkedin.com/in/mattheuscosta",
-          ],
-        },
-      ])}
+        ],
+      })}
     />
   </head>
   <body>

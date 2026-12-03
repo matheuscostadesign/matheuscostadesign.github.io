@@ -40,7 +40,6 @@ const socialLinks = [
     url: "https://x.com/matheuscdesign",
     icon: twitterIcon,
   },
-  // { name: "WhatsApp", url: "https://wa.me/5517991005132", icon: whatsappIcon },
 ];
 ---
 
@@ -115,6 +114,7 @@ const socialLinks = [
             <li><a href="/">Início</a></li>
             <li><a href="/#servicos">Serviços</a></li>
             <li><a href="/blog">Blog</a></li>
+            <li><a href="/blog/roadmap-forward-deployed-engineer-ia">Roadmap IA</a></li>
             <li>
               <a
                 href="https://wa.me/5517991005132"
@@ -204,6 +204,13 @@ const socialLinks = [
       <p class="footer-copyright">
         &copy; {currentYear} Matheus Costa. Todos os direitos reservados.
       </p>
+      <div class="footer-utility-links">
+        <a href="/rss.xml">RSS</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml">Sitemap</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -474,6 +481,25 @@ const socialLinks = [
     font-size: 12px;
     color: var(--color-text-dimmed);
     margin: 0;
+  }
+
+  .footer-utility-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--color-text-dimmed);
+  }
+
+  .footer-utility-links a {
+    color: var(--color-text-dimmed);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-utility-links a:hover {
+    color: var(--color-text-main);
   }
 
   .footer-back-to-top {

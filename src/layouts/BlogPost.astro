@@ -6,6 +6,18 @@ import AuthorBioCard from "../components/blog/AuthorBioCard.astro";
 import TableOfContents from "../components/blog/TableOfContents.astro";
 import type { CollectionEntry } from "astro:content";
 import type { MarkdownHeading } from "astro";
+import {
+  AUTHOR_SAME_AS,
+  ROADMAP_SLUG,
+  SITE_URL,
+  extractFaqs,
+  getAbsoluteUrl,
+  getPostDate,
+  getPostModifiedDate,
+  getPostSlug,
+  getReadingStats,
+  getSortedBlogPosts,
+} from "../lib/blog";
 
 interface Props {
   post: CollectionEntry<"blog">;
@@ -23,19 +35,12 @@ const {
   categories,
   image,
   imageCaption,
-  slug: customSlug,
   updatedDate,
 } = post.data;
 
-const slug =
-  customSlug ||
-  post.slug ||
-  post.id
-    .split("/")
-    .pop()
-    ?.replace(/\.mdx?$/, "");
-
-const canonicalUrl = `https://matheuscostadesign.github.io/blog/${slug}`;
+const slug = getPostSlug(post);
+const canonicalUrl = `${SITE_URL}/blog/${slug}`;
+const absoluteImage = getAbsoluteUrl(image);
 
 const meses = [
   "Janeiro",
@@ -52,22 +57,175 @@ const meses = [
   "Dezembro",
 ];
 
-const match = post.id.match(/\d{4}-\d{2}-\d{2}/);
-const date = match ? new Date(match[0]) : new Date();
-const dia = date.getDate().toString().padStart(2, "0");
-const mes = meses[date.getMonth()];
-const ano = date.getFullYear();
-const dateString = `${dia} de ${mes} de ${ano}`;
+const formatPtDate = (d: Date) => {
+  const dia = d.getUTCDate().toString().padStart(2, "0");
+  const mes = meses[d.getUTCMonth()];
+  const ano = d.getUTCFullYear();
+  return `${dia} de ${mes} de ${ano}`;
+};
+
+const date = getPostDate(post);
+const modifiedDate = getPostModifiedDate(post);
+const dateString = formatPtDate(date);
+const updatedString = updatedDate ? formatPtDate(modifiedDate) : null;
 
 const rawBody = post.body || "";
-const wordCount = rawBody.trim().split(/\s+/).filter(Boolean).length;
-const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
+const { wordCount, readTimeMinutes } = getReadingStats(rawBody);
+const faqs = extractFaqs(rawBody);
+
+const allSortedPosts = await getSortedBlogPosts();
+const currentIndex = allSortedPosts.findIndex((p) => getPostSlug(p) === slug);
+const prevPost =
+  currentIndex >= 0 && currentIndex + 1 < allSortedPosts.length
+    ? allSortedPosts[currentIndex + 1]
+    : null;
+const nextPost = currentIndex > 0 ? allSortedPosts[currentIndex - 1] : null;
+
+const relatedPosts = allSortedPosts
+  .filter((p) => {
+    const pSlug = getPostSlug(p);
+    return (
+      pSlug !== slug &&
+      pSlug !== (prevPost ? getPostSlug(prevPost) : "") &&
+      pSlug !== (nextPost ? getPostSlug(nextPost) : "") &&
+      p.data.categories === categories
+    );
+  })
+  .slice(0, 3);
+
+const isFdeSeries =
+  slug === ROADMAP_SLUG ||
+  (image && image.includes("/assets/images/posts/2026/12/fde/"));
+
+const graphNodes: Record<string, unknown>[] = [
+  {
+    "@type": ["BlogPosting", "TechArticle"],
+    "@id": `${canonicalUrl}#article`,
+    headline: title,
+    description: description,
+    inLanguage: "pt-BR",
+    articleSection: categories,
+    wordCount: wordCount,
+    timeRequired: `PT${readTimeMinutes}M`,
+    isAccessibleForFree: true,
+    image: {
+      "@type": "ImageObject",
+      url: absoluteImage,
+      width: 1200,
+      height: 630,
+    },
+    author: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: author,
+      jobTitle: authorRole,
+      url: SITE_URL,
+      sameAs: AUTHOR_SAME_AS,
+    },
+    publisher: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Matheus Costa",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/assets/favicon/apple-icon-precomposed.png`,
+      },
+    },
+    datePublished: date.toISOString(),
+    dateModified: modifiedDate.toISOString(),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+    ...(isFdeSeries && slug !== ROADMAP_SLUG
+      ? {
+          isPartOf: {
+            "@type": "CollectionPage",
+            name: "Forward Deployed Engineer (FDE) em IA: Roadmap Completo Passo a Passo",
+            url: `${SITE_URL}/blog/${ROADMAP_SLUG}`,
+          },
+        }
+      : {}),
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${SITE_URL}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: title,
+        item: canonicalUrl,
+      },
+    ],
+  },
+];
+
+if (faqs.length > 0) {
+  graphNodes.push({
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+if (slug === ROADMAP_SLUG) {
+  const fdePosts = allSortedPosts.filter(
+    (p) =>
+      getPostSlug(p) !== ROADMAP_SLUG &&
+      p.data.image.includes("/assets/images/posts/2026/12/fde/"),
+  );
+  graphNodes.push({
+    "@type": "CollectionPage",
+    "@id": `${canonicalUrl}#collection`,
+    name: title,
+    description: description,
+    url: canonicalUrl,
+    inLanguage: "pt-BR",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: fdePosts.length,
+      itemListElement: fdePosts.map((p, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: p.data.title,
+        url: `${SITE_URL}/blog/${getPostSlug(p)}`,
+      })),
+    },
+  });
+}
 ---
 
 <Layout
   title={`${title} - Blog Matheus Costa`}
   description={description}
   image={image}
+  type="article"
+  publishedTime={date.toISOString()}
+  modifiedTime={modifiedDate.toISOString()}
+  author={author}
+  section={categories}
+  markdownAlternate={`/blog/${slug}.md`}
 >
   <div class="post-page">
     <main class="post-main">
@@ -100,6 +258,9 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
                   <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
                 <time datetime={date.toISOString()}>{dateString}</time>
+                {updatedString && (
+                  <span class="updated-inline">· Atualizado em {updatedString}</span>
+                )}
               </span>
               <span class="meta-pill readtime-pill">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -148,6 +309,54 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
           <slot />
         </div>
 
+        {
+          (prevPost || nextPost || relatedPosts.length > 0 || (isFdeSeries && slug !== ROADMAP_SLUG)) && (
+            <aside class="post-discovery" aria-label="Navegação e artigos relacionados">
+              {isFdeSeries && slug !== ROADMAP_SLUG && (
+                <a href={`/blog/${ROADMAP_SLUG}`} class="roadmap-banner-link">
+                  <span class="roadmap-banner-eyebrow">TRILHA COMPLETA</span>
+                  <span class="roadmap-banner-title">
+                    Forward Deployed Engineer (FDE) em IA: Roadmap Completo Passo a Passo
+                  </span>
+                </a>
+              )}
+
+              {(prevPost || nextPost) && (
+                <nav class="post-seq-nav" aria-label="Artigo anterior e próximo">
+                  {prevPost ? (
+                    <a href={`/blog/${getPostSlug(prevPost)}`} class="seq-card seq-card--prev">
+                      <span class="seq-label">Artigo anterior</span>
+                      <span class="seq-title">{prevPost.data.title}</span>
+                    </a>
+                  ) : (
+                    <div />
+                  )}
+                  {nextPost && (
+                    <a href={`/blog/${getPostSlug(nextPost)}`} class="seq-card seq-card--next">
+                      <span class="seq-label">Próximo artigo</span>
+                      <span class="seq-title">{nextPost.data.title}</span>
+                    </a>
+                  )}
+                </nav>
+              )}
+
+              {relatedPosts.length > 0 && (
+                <div class="related-section">
+                  <h2 class="related-heading">Continue explorando em {categories}</h2>
+                  <div class="related-grid">
+                    {relatedPosts.map((rp) => (
+                      <a href={`/blog/${getPostSlug(rp)}`} class="related-card">
+                        <span class="related-card-cat">{rp.data.categories}</span>
+                        <span class="related-card-title">{rp.data.title}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </aside>
+          )
+        }
+
         <AuthorBioCard
           author={author}
           authorRole={authorRole}
@@ -184,59 +393,10 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
   <script
     type="application/ld+json"
     is:inline
-    set:html={JSON.stringify([
-      {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: title,
-        description: description,
-        image: image ? [image] : [],
-        author: {
-          "@type": "Person",
-          name: author,
-          jobTitle: authorRole,
-          url: "https://matheuscostadesign.github.io",
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Matheus Costa",
-          logo: {
-            "@type": "ImageObject",
-            url: "https://matheuscostadesign.github.io/assets/favicon/apple-icon-precomposed.png",
-          },
-        },
-        datePublished: date.toISOString(),
-        dateModified: updatedDate ? new Date(updatedDate).toISOString() : date.toISOString(),
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": canonicalUrl,
-        },
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://matheuscostadesign.github.io",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Blog",
-            item: "https://matheuscostadesign.github.io/blog",
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: title,
-            item: canonicalUrl,
-          },
-        ],
-      },
-    ])}
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": graphNodes,
+    })}
   />
 </Layout>
 
@@ -588,6 +748,148 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
     margin: 36px 0;
   }
 
+  .post-discovery {
+    margin: 56px 0 36px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .roadmap-banner-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      transform 0.2s;
+  }
+
+  .roadmap-banner-link:hover {
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-elevated);
+    transform: translateY(-2px);
+  }
+
+  .roadmap-banner-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--color-text-dimmed);
+  }
+
+  .roadmap-banner-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--color-text-main);
+    line-height: 1.3;
+  }
+
+  .post-seq-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .seq-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .seq-card--next {
+    text-align: right;
+  }
+
+  .seq-card:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(-2px);
+  }
+
+  .seq-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-dimmed);
+  }
+
+  .seq-title {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text-main);
+    line-height: 1.4;
+  }
+
+  .related-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .related-heading {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--color-text-main);
+    margin: 0;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .related-card:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(-2px);
+  }
+
+  .related-card-cat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-dimmed);
+  }
+
+  .related-card-title {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text-main);
+    line-height: 1.4;
+  }
+
   .post-footer {
     margin-top: 64px;
     padding-top: 32px;
@@ -649,6 +951,12 @@ const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
   @media (max-width: 640px) {
     .post-main {
       padding-top: 100px;
+    }
+    .post-seq-nav {
+      grid-template-columns: 1fr;
+    }
+    .seq-card--next {
+      text-align: left;
     }
     .post-meta-top {
       flex-direction: column;

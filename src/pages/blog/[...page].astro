@@ -2,42 +2,78 @@
 import type { Page } from "astro";
 import Layout from "../../layouts/Layout.astro";
 import Footer from "../../components/Footer.astro";
-import { getCollection } from "astro:content";
+import {
+  BLOG_PAGE_SIZE,
+  SITE_URL,
+  getPostSlug,
+  getSortedBlogPosts,
+} from "../../lib/blog";
 
 export async function getStaticPaths({ paginate }: any) {
-  const allPosts = await getCollection("blog");
-  const getPostDate = (id: string) => {
-    const match = id.match(/\d{4}-\d{2}-\d{2}/);
-    return match ? new Date(match[0]).getTime() : 0;
-  };
-  const sortedPosts = allPosts.sort(
-    (a, b) => getPostDate(b.id) - getPostDate(a.id),
-  );
-
-  return paginate(sortedPosts, { pageSize: 9 });
+  const sortedPosts = await getSortedBlogPosts();
+  return paginate(sortedPosts, { pageSize: BLOG_PAGE_SIZE });
 }
 
 const { page } = Astro.props as { page: Page<any> };
 
-const getSlug = (post: any) => {
-  return (
-    post.data.slug ||
-    post.slug ||
-    post.id
-      .split("/")
-      .pop()
-      ?.replace(/\.mdx?$/, "")
-  );
-};
-
 const truncate = (str: string, length: number) => {
   return str.length > length ? str.substring(0, length - 3) + "..." : str;
+};
+
+const currentPageUrl =
+  page.currentPage === 1
+    ? `${SITE_URL}/blog`
+    : `${SITE_URL}/blog/${page.currentPage}`;
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: `Blog (Página ${page.currentPage}) - Matheus Costa`,
+  description:
+    "Artigos técnicos sobre Inteligência Artificial, LLMs, RAG, Agentes de IA, Front-end e UX/UI Design por Matheus Costa.",
+  url: currentPageUrl,
+  inLanguage: "pt-BR",
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: page.data.length,
+    itemListElement: page.data.map((post: any, index: number) => ({
+      "@type": "ListItem",
+      position: (page.currentPage - 1) * BLOG_PAGE_SIZE + index + 1,
+      name: post.data.title,
+      url: `${SITE_URL}/blog/${getPostSlug(post)}`,
+    })),
+  },
+};
+
+const getPaginationItems = (
+  current: number,
+  total: number,
+): (number | "...")[] => {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const items: (number | "...")[] = [1];
+  if (current > 3) {
+    items.push("...");
+  }
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  for (let i = start; i <= end; i++) {
+    items.push(i);
+  }
+  if (current < total - 2) {
+    items.push("...");
+  }
+  items.push(total);
+  return items;
 };
 ---
 
 <Layout
   title={`Blog (Página ${page.currentPage}) - Matheus Costa`}
-  description="Dicas e conhecimentos sobre desenvolvimento web, frontend, React, Astro e design UX/UI por Matheus Costa."
+  description="Artigos e guias práticos sobre Engenharia de IA, LLMs, RAG, Agentes de IA, desenvolvimento web, React, Astro e design UX/UI por Matheus Costa."
+  prevUrl={page.url.prev}
+  nextUrl={page.url.next}
 >
   <div class="blog-index-page">
     <section class="blog-hero">
@@ -55,7 +91,7 @@ const truncate = (str: string, length: number) => {
         <div class="blog-grid">
           {
             page.data.map((post: any) => {
-              const slug = getSlug(post);
+              const slug = getPostSlug(post);
               return (
                 <a href={`/blog/${slug}`} class="blog-card">
                   <div class="card-image-wrap">
@@ -145,18 +181,24 @@ const truncate = (str: string, length: number) => {
                 )}
 
                 <div class="pagination-numbers">
-                  {Array.from({ length: page.lastPage }, (_, i) => i + 1).map(
-                    (pageNum) => {
-                      const isCurrent = pageNum === page.currentPage;
-                      const pageUrl =
-                        pageNum === 1 ? "/blog" : `/blog/${pageNum}`;
+                  {getPaginationItems(page.currentPage, page.lastPage).map(
+                    (item) => {
+                      if (item === "...") {
+                        return (
+                          <span class="pagination-ellipsis" aria-hidden="true">
+                            …
+                          </span>
+                        );
+                      }
+                      const isCurrent = item === page.currentPage;
+                      const pageUrl = item === 1 ? "/blog" : `/blog/${item}`;
                       return (
                         <a
                           href={pageUrl}
                           class={`pagination-number ${isCurrent ? "is-active" : ""}`}
                           aria-current={isCurrent ? "page" : undefined}
                         >
-                          {pageNum}
+                          {item}
                         </a>
                       );
                     },
@@ -207,6 +249,11 @@ const truncate = (str: string, length: number) => {
 
     <Footer />
   </div>
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(collectionSchema)}
+  />
 </Layout>
 
 <style>
@@ -436,7 +483,20 @@ const truncate = (str: string, length: number) => {
   .pagination-numbers {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 6px;
+  }
+
+  .pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 40px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-text-dimmed);
   }
 
   .pagination-number {
