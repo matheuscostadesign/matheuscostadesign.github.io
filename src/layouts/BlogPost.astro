@@ -390,6 +390,36 @@ if (slug === ROADMAP_SLUG) {
     <Footer />
   </div>
 
+  <script>
+    function wrapBlogTables() {
+      const tables = document.querySelectorAll(".post-body table");
+      tables.forEach((table, index) => {
+        if (table.parentElement?.classList.contains("table-wrapper")) return;
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-wrapper";
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute("role", "region");
+        wrapper.setAttribute("data-lenis-prevent", "");
+
+        const caption = table.querySelector("caption");
+        if (caption?.textContent?.trim()) {
+          if (!caption.id) {
+            caption.id = `post-table-caption-${index}`;
+          }
+          wrapper.setAttribute("aria-labelledby", caption.id);
+        } else {
+          wrapper.setAttribute("aria-label", `Tabela de dados ${index + 1}`);
+        }
+
+        table.parentNode?.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+    }
+
+    wrapBlogTables();
+    document.addEventListener("astro:page-load", wrapBlogTables);
+  </script>
+
   <script
     type="application/ld+json"
     is:inline
@@ -413,6 +443,7 @@ if (slug === ROADMAP_SLUG) {
 
   .post-main {
     max-width: var(--container-max-width, 1200px);
+    min-width: 0;
     margin: 0 auto;
     padding: clamp(120px, 12vw, 160px) var(--spacing-container-px)
       var(--spacing-section-py);
@@ -420,6 +451,7 @@ if (slug === ROADMAP_SLUG) {
 
   .post-article {
     width: 100%;
+    min-width: 0;
   }
 
   .breadcrumbs {
@@ -710,15 +742,41 @@ if (slug === ROADMAP_SLUG) {
     padding: 0;
   }
 
-  .post-body :global(table) {
+  .post-body :global(.table-wrapper) {
     width: 100%;
-    border-collapse: collapse;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
     margin: 36px 0;
     border-radius: 12px;
-    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-card);
+  }
+
+  .post-body :global(.table-wrapper:focus-visible) {
+    outline: 2px solid var(--color-text-main);
+    outline-offset: 2px;
+  }
+
+  .post-body :global(table) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 36px 0;
+    border-radius: 12px;
     border: 1px solid var(--color-border-subtle);
     background: var(--color-bg-card);
     font-size: 16px;
+  }
+
+  .post-body :global(.table-wrapper table) {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
   }
 
   .post-body :global(th),
@@ -951,6 +1009,18 @@ if (slug === ROADMAP_SLUG) {
   @media (max-width: 640px) {
     .post-main {
       padding-top: 100px;
+    }
+    .post-body :global(.table-wrapper) {
+      margin: 28px 0;
+    }
+    .post-body :global(th),
+    .post-body :global(td) {
+      padding: 12px 14px;
+      font-size: 14.5px;
+      min-width: 130px;
+    }
+    .post-body :global(th) {
+      white-space: nowrap;
     }
     .post-seq-nav {
       grid-template-columns: 1fr;

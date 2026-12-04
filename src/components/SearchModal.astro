@@ -1,0 +1,814 @@
+<dialog
+  id="search-dialog"
+  class="search-dialog"
+  closedby="any"
+  aria-labelledby="search-dialog-title"
+>
+  <h1 id="search-dialog-title" class="sr-only">Pesquisar no site</h1>
+
+  <div class="search-header">
+    <span class="search-icon" aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+
+    <input
+      id="search-input"
+      type="search"
+      class="search-input"
+      placeholder="Buscar artigos, temas, serviços..."
+      aria-label="Buscar artigos, temas ou serviços"
+      autocomplete="off"
+      spellcheck="false"
+      autofocus
+    />
+
+    <button
+      id="search-clear-btn"
+      type="button"
+      class="search-clear-btn"
+      aria-label="Limpar busca"
+      hidden
+    >
+      Limpar
+    </button>
+
+    <button
+      id="search-close-btn"
+      type="button"
+      class="search-close-btn"
+      aria-label="Fechar pesquisa"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div id="search-results" class="search-results" role="region" aria-live="polite">
+  </div>
+
+  <div class="search-footer">
+    <div class="search-hints">
+      <span class="search-hint"><kbd>&uarr;&darr;</kbd> navegar</span>
+      <span class="search-hint"><kbd>&crarr;</kbd> abrir</span>
+      <span class="search-hint"><kbd>Esc</kbd> fechar</span>
+    </div>
+    <span id="search-count" class="search-count"></span>
+  </div>
+</dialog>
+
+<style>
+  dialog#search-dialog {
+    margin: min(10vh, 80px) auto auto;
+    padding: 0;
+    width: min(680px, calc(100vw - 32px));
+    max-height: min(76vh, 620px);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 20px;
+    background: var(--color-bg-card);
+    color: var(--color-text-main);
+    box-shadow: var(--shadow-card-hover);
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  dialog#search-dialog[open] {
+    display: flex;
+  }
+
+  dialog#search-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog#search-dialog::backdrop {
+    background: rgba(5, 5, 7, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  :global(html[data-theme="light"]) dialog#search-dialog::backdrop {
+    background: rgba(22, 22, 24, 0.4);
+  }
+
+  .search-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-surface);
+  }
+
+  .search-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-dimmed);
+    flex-shrink: 0;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-dimmed);
+  }
+
+  .search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .search-clear-btn {
+    border: 1px solid var(--color-border-subtle);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .search-clear-btn:hover {
+    border-color: var(--color-border-hover);
+    color: var(--color-text-main);
+    background: var(--color-bg-elevated);
+  }
+
+  .search-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-subtle);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .search-close-btn:hover {
+    border-color: var(--color-border-hover);
+    color: var(--color-text-main);
+    background: var(--color-bg-elevated);
+  }
+
+  .search-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overscroll-behavior: contain;
+  }
+
+  :global(.search-section-label) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-dimmed);
+    padding: 8px 10px 4px;
+    margin: 0;
+  }
+
+  :global(.search-result-item) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: var(--color-text-main);
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  :global(.search-result-item:hover),
+  :global(.search-result-item.is-selected) {
+    background: var(--color-bg-elevated);
+    border-color: var(--color-border-hover);
+    outline: none;
+  }
+
+  :global(.search-result-meta) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  :global(.search-result-badges) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  :global(.search-badge) {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-muted);
+  }
+
+  :global(.search-badge--blog) {
+    color: var(--color-text-main);
+    border-color: var(--color-border-hover);
+  }
+
+  :global(.search-result-date) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-dimmed);
+  }
+
+  :global(.search-result-title) {
+    font-family: var(--font-display);
+    font-size: 18px;
+    line-height: 1.25;
+    color: var(--color-text-main);
+    margin: 0;
+  }
+
+  :global(.search-result-desc) {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  :global(.search-dialog mark) {
+    background: rgba(244, 240, 231, 0.22);
+    color: var(--color-text-main);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  :global(html[data-theme="light"] .search-dialog mark) {
+    background: rgba(22, 22, 24, 0.14);
+  }
+
+  :global(.search-empty) {
+    padding: 36px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  :global(.search-empty-title) {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--color-text-main);
+    margin: 0;
+  }
+
+  :global(.search-empty-text) {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin: 0;
+    max-width: 380px;
+  }
+
+  .search-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 20px;
+    border-top: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-surface);
+  }
+
+  .search-hints {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .search-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-dimmed);
+  }
+
+  .search-hint kbd {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-card);
+    color: var(--color-text-muted);
+  }
+
+  .search-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-dimmed);
+  }
+
+  @media (max-width: 640px) {
+    dialog#search-dialog {
+      margin: 16px auto auto;
+      width: calc(100vw - 24px);
+      max-height: 82vh;
+      border-radius: 16px;
+    }
+
+    .search-header {
+      padding: 12px 14px;
+    }
+
+    .search-hints {
+      display: none;
+    }
+
+    .search-footer {
+      justify-content: flex-end;
+      padding: 8px 14px;
+    }
+  }
+</style>
+
+<script>
+  interface SearchItem {
+    type: "blog" | "page";
+    title: string;
+    description: string;
+    category: string;
+    url: string;
+    date?: string;
+    content: string;
+  }
+
+  let cachedItems: SearchItem[] | null = null;
+  let fetchPromise: Promise<SearchItem[]> | null = null;
+
+  function normalizeText(value: string): string {
+    return (value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
+  function formatDatePtBr(isoDate?: string): string {
+    if (!isoDate) return "";
+    const [year, month, day] = isoDate.split("-");
+    if (!year || !month || !day) return "";
+    return `${day}/${month}/${year}`;
+  }
+
+  async function loadSearchIndex(): Promise<SearchItem[]> {
+    if (cachedItems) return cachedItems;
+    if (!fetchPromise) {
+      fetchPromise = fetch("/search-index.json")
+        .then((res) => {
+          if (!res.ok) throw new Error("Falha ao carregar índice de pesquisa");
+          return res.json();
+        })
+        .then((data): SearchItem[] => {
+          const items: SearchItem[] = Array.isArray(data?.items)
+            ? data.items
+            : [];
+          cachedItems = items;
+          return items;
+        })
+        .catch((): SearchItem[] => {
+          fetchPromise = null;
+          return [];
+        });
+    }
+    return fetchPromise;
+  }
+
+  function scoreItem(item: SearchItem, tokens: string[]): number {
+    const titleNorm = normalizeText(item.title);
+    const categoryNorm = normalizeText(item.category);
+    const descNorm = normalizeText(item.description);
+    const contentNorm = normalizeText(item.content);
+    const combined = `${titleNorm} ${categoryNorm} ${descNorm} ${contentNorm}`;
+
+    for (const token of tokens) {
+      if (!combined.includes(token)) return 0;
+    }
+
+    let score = item.type === "blog" ? 20 : 5;
+    for (const token of tokens) {
+      if (titleNorm.includes(token)) score += 30;
+      if (categoryNorm.includes(token)) score += 16;
+      if (descNorm.includes(token)) score += 10;
+      if (contentNorm.includes(token)) score += 4;
+    }
+
+    const fullQuery = tokens.join(" ");
+    if (titleNorm.includes(fullQuery)) score += 25;
+
+    return score;
+  }
+
+  function appendHighlightedText(
+    parent: HTMLElement,
+    text: string,
+    tokens: string[],
+  ) {
+    if (!tokens.length) {
+      parent.textContent = text;
+      return;
+    }
+
+    const normText = normalizeText(text);
+    const ranges: Array<[number, number]> = [];
+
+    for (const token of tokens) {
+      if (!token) continue;
+      let startIdx = 0;
+      while (startIdx < normText.length) {
+        const found = normText.indexOf(token, startIdx);
+        if (found === -1) break;
+        ranges.push([found, found + token.length]);
+        startIdx = found + token.length;
+      }
+    }
+
+    if (!ranges.length) {
+      parent.textContent = text;
+      return;
+    }
+
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged: Array<[number, number]> = [];
+    for (const range of ranges) {
+      const last = merged[merged.length - 1];
+      if (!last || range[0] > last[1]) {
+        merged.push(range);
+      } else if (range[1] > last[1]) {
+        last[1] = range[1];
+      }
+    }
+
+    let cursor = 0;
+    for (const [start, end] of merged) {
+      if (start > cursor) {
+        parent.appendChild(document.createTextNode(text.slice(cursor, start)));
+      }
+      const mark = document.createElement("mark");
+      mark.textContent = text.slice(start, end);
+      parent.appendChild(mark);
+      cursor = end;
+    }
+
+    if (cursor < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(cursor)));
+    }
+  }
+
+  function setupSiteSearch() {
+    const dialog = document.getElementById(
+      "search-dialog",
+    ) as HTMLDialogElement | null;
+    const input = document.getElementById(
+      "search-input",
+    ) as HTMLInputElement | null;
+    const resultsContainer = document.getElementById("search-results");
+    const clearBtn = document.getElementById(
+      "search-clear-btn",
+    ) as HTMLButtonElement | null;
+    const closeBtn = document.getElementById(
+      "search-close-btn",
+    ) as HTMLButtonElement | null;
+    const countEl = document.getElementById("search-count");
+    const triggers = document.querySelectorAll("[data-search-trigger]");
+
+    if (!dialog || !input || !resultsContainer) return;
+    if (dialog.dataset.bound === "true") return;
+    dialog.dataset.bound = "true";
+
+    let selectedIndex = -1;
+
+    function updateSelection(newIndex: number) {
+      const items = resultsContainer!.querySelectorAll<HTMLAnchorElement>(
+        ".search-result-item",
+      );
+      if (!items.length) {
+        selectedIndex = -1;
+        return;
+      }
+
+      if (newIndex < 0) newIndex = items.length - 1;
+      if (newIndex >= items.length) newIndex = 0;
+      selectedIndex = newIndex;
+
+      items.forEach((el, idx) => {
+        if (idx === selectedIndex) {
+          el.classList.add("is-selected");
+          el.scrollIntoView({ block: "nearest" });
+        } else {
+          el.classList.remove("is-selected");
+        }
+      });
+    }
+
+    function createResultCard(item: SearchItem, tokens: string[]) {
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.className = "search-result-item";
+
+      const meta = document.createElement("div");
+      meta.className = "search-result-meta";
+
+      const badges = document.createElement("div");
+      badges.className = "search-result-badges";
+
+      const typeBadge = document.createElement("span");
+      typeBadge.className =
+        item.type === "blog"
+          ? "search-badge search-badge--blog"
+          : "search-badge";
+      typeBadge.textContent = item.type === "blog" ? "Artigo" : item.category;
+      badges.appendChild(typeBadge);
+
+      if (item.type === "blog" && item.category) {
+        const catBadge = document.createElement("span");
+        catBadge.className = "search-badge";
+        catBadge.textContent = item.category;
+        badges.appendChild(catBadge);
+      }
+
+      meta.appendChild(badges);
+
+      if (item.date) {
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "search-result-date";
+        dateSpan.textContent = formatDatePtBr(item.date);
+        meta.appendChild(dateSpan);
+      }
+
+      const title = document.createElement("h2");
+      title.className = "search-result-title";
+      appendHighlightedText(title, item.title, tokens);
+
+      const desc = document.createElement("p");
+      desc.className = "search-result-desc";
+      appendHighlightedText(desc, item.description, tokens);
+
+      link.appendChild(meta);
+      link.appendChild(title);
+      link.appendChild(desc);
+
+      link.addEventListener("click", () => {
+        dialog!.close();
+      });
+
+      return link;
+    }
+
+    function renderResults(items: SearchItem[], query: string) {
+      resultsContainer!.replaceChildren();
+      selectedIndex = -1;
+
+      const trimmed = query.trim();
+      if (clearBtn) {
+        clearBtn.hidden = trimmed.length === 0;
+      }
+
+      if (!trimmed) {
+        const recentPosts = items.filter((i) => i.type === "blog").slice(0, 5);
+        const sitePages = items.filter((i) => i.type === "page").slice(0, 4);
+
+        if (recentPosts.length) {
+          const label = document.createElement("p");
+          label.className = "search-section-label";
+          label.textContent = "Artigos recentes do blog";
+          resultsContainer!.appendChild(label);
+          recentPosts.forEach((post) =>
+            resultsContainer!.appendChild(createResultCard(post, [])),
+          );
+        }
+
+        if (sitePages.length) {
+          const label = document.createElement("p");
+          label.className = "search-section-label";
+          label.textContent = "Navegação do site";
+          resultsContainer!.appendChild(label);
+          sitePages.forEach((page) =>
+            resultsContainer!.appendChild(createResultCard(page, [])),
+          );
+        }
+
+        if (countEl) {
+          countEl.textContent = `${items.length} itens indexados`;
+        }
+        return;
+      }
+
+      const tokens = normalizeText(trimmed).split(/\s+/).filter(Boolean);
+      const scored = items
+        .map((item) => ({ item, score: scoreItem(item, tokens) }))
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+      if (!scored.length) {
+        const empty = document.createElement("div");
+        empty.className = "search-empty";
+
+        const emptyTitle = document.createElement("p");
+        emptyTitle.className = "search-empty-title";
+        emptyTitle.textContent = `Nenhum resultado para "${trimmed}"`;
+
+        const emptyText = document.createElement("p");
+        emptyText.className = "search-empty-text";
+        emptyText.textContent =
+          "Tente termos mais curtos ou explore os artigos diretamente na página do blog.";
+
+        empty.appendChild(emptyTitle);
+        empty.appendChild(emptyText);
+        resultsContainer!.appendChild(empty);
+
+        if (countEl) {
+          countEl.textContent = "0 resultados";
+        }
+        return;
+      }
+
+      const limited = scored.slice(0, 24);
+      const blogMatches = limited.filter((entry) => entry.item.type === "blog");
+      const pageMatches = limited.filter((entry) => entry.item.type === "page");
+
+      if (blogMatches.length) {
+        const label = document.createElement("p");
+        label.className = "search-section-label";
+        label.textContent = "Artigos do blog";
+        resultsContainer!.appendChild(label);
+        blogMatches.forEach((entry) =>
+          resultsContainer!.appendChild(createResultCard(entry.item, tokens)),
+        );
+      }
+
+      if (pageMatches.length) {
+        const label = document.createElement("p");
+        label.className = "search-section-label";
+        label.textContent = "Páginas e serviços";
+        resultsContainer!.appendChild(label);
+        pageMatches.forEach((entry) =>
+          resultsContainer!.appendChild(createResultCard(entry.item, tokens)),
+        );
+      }
+
+      if (countEl) {
+        const total = scored.length;
+        countEl.textContent =
+          total === 1 ? "1 resultado" : `${total} resultados`;
+      }
+      updateSelection(0);
+    }
+
+    async function openSearch() {
+      if (!dialog!.open) {
+        dialog!.showModal();
+      }
+      input!.focus();
+      const items = await loadSearchIndex();
+      renderResults(items, input!.value);
+    }
+
+    triggers.forEach((btn) => {
+      btn.addEventListener("click", openSearch);
+    });
+
+    closeBtn?.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    clearBtn?.addEventListener("click", async () => {
+      input.value = "";
+      input.focus();
+      const items = await loadSearchIndex();
+      renderResults(items, "");
+    });
+
+    input.addEventListener("input", async () => {
+      const items = await loadSearchIndex();
+      renderResults(items, input.value);
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        updateSelection(selectedIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        updateSelection(selectedIndex - 1);
+      } else if (e.key === "Enter") {
+        const items = resultsContainer.querySelectorAll<HTMLAnchorElement>(
+          ".search-result-item",
+        );
+        if (selectedIndex >= 0 && items[selectedIndex]) {
+          e.preventDefault();
+          items[selectedIndex].click();
+        }
+      }
+    });
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return (
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom
+        );
+      };
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e)) {
+          dialog.close();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          openSearch();
+        }
+      }
+    });
+  }
+
+  setupSiteSearch();
+  document.addEventListener("astro:page-load", setupSiteSearch);
+</script>

@@ -11,10 +11,27 @@ import {
 
 export async function getStaticPaths({ paginate }: any) {
   const sortedPosts = await getSortedBlogPosts();
-  return paginate(sortedPosts, { pageSize: BLOG_PAGE_SIZE });
+  const categoryMap = new Map<string, number>();
+  for (const post of sortedPosts) {
+    const cat = (post.data.categories || "").trim();
+    if (cat) {
+      categoryMap.set(cat, (categoryMap.get(cat) || 0) + 1);
+    }
+  }
+  const categories = Array.from(categoryMap.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+
+  return paginate(sortedPosts, {
+    pageSize: BLOG_PAGE_SIZE,
+    props: { categories },
+  });
 }
 
-const { page } = Astro.props as { page: Page<any> };
+const { page, categories } = Astro.props as {
+  page: Page<any>;
+  categories: Array<{ name: string; count: number }>;
+};
 
 const truncate = (str: string, length: number) => {
   return str.length > length ? str.substring(0, length - 3) + "..." : str;
@@ -83,12 +100,120 @@ const getPaginationItems = (
           Conteúdos práticos e experiências sobre desenvolvimento web, UI/UX e
           design para elevar o nível dos seus projetos.
         </p>
+
+        <search class="blog-filters-wrap">
+          <form id="blog-filter-form" class="blog-filters" action="/blog" method="GET">
+            <div class="blog-search-field">
+              <label for="blog-search-input" class="sr-only">Pesquisar artigos</label>
+              <span class="blog-search-icon" aria-hidden="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                id="blog-search-input"
+                name="q"
+                type="search"
+                class="blog-search-input"
+                placeholder="Pesquisar artigos por título, tema ou palavra-chave..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              />
+              <button
+                id="blog-search-clear"
+                type="button"
+                class="blog-search-clear"
+                aria-label="Limpar pesquisa"
+                hidden
+              >
+                Limpar
+              </button>
+            </div>
+
+            <div class="blog-select-field">
+              <label for="blog-category-select" class="sr-only">Filtrar por categoria</label>
+              <select
+                id="blog-category-select"
+                name="cat"
+                class="blog-category-select"
+              >
+                <option value="">Todas as categorias</option>
+                {
+                  categories.map((cat) => (
+                    <option value={cat.name}>
+                      {cat.name} ({cat.count})
+                    </option>
+                  ))
+                }
+              </select>
+              <span class="blog-select-chevron" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </div>
+          </form>
+        </search>
       </div>
     </section>
 
     <section class="blog-grid-section">
       <div class="blog-container">
-        <div class="blog-grid">
+        <div
+          id="blog-filter-status"
+          class="blog-filter-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <span id="blog-filter-count" class="blog-filter-count"></span>
+          <button
+            id="blog-filter-reset"
+            type="button"
+            class="blog-filter-reset"
+          >
+            Limpar filtros
+          </button>
+        </div>
+
+        <div id="blog-filtered-grid" class="blog-grid" hidden></div>
+
+        <div id="blog-filter-empty" class="blog-filter-empty" hidden>
+          <p class="blog-filter-empty-title">Nenhum artigo encontrado</p>
+          <p class="blog-filter-empty-text">
+            Não encontramos artigos para essa combinação de busca e categoria.
+          </p>
+          <button
+            id="blog-empty-reset"
+            type="button"
+            class="blog-filter-reset"
+          >
+            Ver todos os artigos
+          </button>
+        </div>
+
+        <div id="blog-default-grid" class="blog-grid">
           {
             page.data.map((post: any) => {
               const slug = getPostSlug(post);
@@ -136,6 +261,7 @@ const getPaginationItems = (
         {
           page.lastPage > 1 && (
             <nav
+              id="blog-pagination-nav"
               class="pagination-nav"
               aria-label="Navegação de páginas do blog"
             >
@@ -254,6 +380,263 @@ const getPaginationItems = (
     is:inline
     set:html={JSON.stringify(collectionSchema)}
   />
+  <script>
+    interface BlogSearchItem {
+      type: "blog" | "page";
+      title: string;
+      description: string;
+      category: string;
+      url: string;
+      date?: string;
+      image?: string;
+      content: string;
+    }
+
+    let cachedBlogItems: BlogSearchItem[] | null = null;
+    let blogFetchPromise: Promise<BlogSearchItem[]> | null = null;
+
+    function normalizeStr(str: string): string {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function truncateText(str: string, length: number): string {
+      return str.length > length ? str.substring(0, length - 3) + "..." : str;
+    }
+
+    async function getAllBlogItems(): Promise<BlogSearchItem[]> {
+      if (cachedBlogItems) return cachedBlogItems;
+      if (!blogFetchPromise) {
+        blogFetchPromise = fetch("/search-index.json")
+          .then((res) => {
+            if (!res.ok) throw new Error("Falha ao carregar artigos");
+            return res.json();
+          })
+          .then((data): BlogSearchItem[] => {
+            const list: BlogSearchItem[] = Array.isArray(data?.items)
+              ? data.items.filter((i: BlogSearchItem) => i.type === "blog")
+              : [];
+            cachedBlogItems = list;
+            return list;
+          })
+          .catch((): BlogSearchItem[] => {
+            blogFetchPromise = null;
+            return [];
+          });
+      }
+      return blogFetchPromise;
+    }
+
+    function createBlogCard(post: BlogSearchItem): HTMLAnchorElement {
+      const card = document.createElement("a");
+      card.href = post.url;
+      card.className = "blog-card";
+
+      const imageWrap = document.createElement("div");
+      imageWrap.className = "card-image-wrap";
+
+      const img = document.createElement("img");
+      img.src = post.image || "/assets/ogimage.webp";
+      img.alt = post.title;
+      img.className = "card-image";
+      img.loading = "lazy";
+
+      const catSpan = document.createElement("span");
+      catSpan.className = "card-category";
+      catSpan.textContent = post.category;
+
+      imageWrap.appendChild(img);
+      imageWrap.appendChild(catSpan);
+
+      const content = document.createElement("div");
+      content.className = "card-content";
+
+      const title = document.createElement("h2");
+      title.className = "card-title";
+      title.textContent = truncateText(post.title, 56);
+
+      const desc = document.createElement("p");
+      desc.className = "card-description";
+      desc.textContent = truncateText(post.description, 85);
+
+      const linkRow = document.createElement("div");
+      linkRow.className = "card-link";
+
+      const linkLabel = document.createElement("span");
+      linkLabel.textContent = "Ler artigo";
+
+      const linkIcon = document.createElement("span");
+      linkIcon.className = "card-link-icon";
+      linkIcon.innerHTML =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="18.5" y2="12"></line><polyline points="12.5 6 19 12 12.5 18"></polyline></svg>';
+
+      linkRow.appendChild(linkLabel);
+      linkRow.appendChild(linkIcon);
+
+      content.appendChild(title);
+      content.appendChild(desc);
+      content.appendChild(linkRow);
+
+      card.appendChild(imageWrap);
+      card.appendChild(content);
+      return card;
+    }
+
+    function setupBlogFilters() {
+      const form = document.getElementById(
+        "blog-filter-form",
+      ) as HTMLFormElement | null;
+      const searchInput = document.getElementById(
+        "blog-search-input",
+      ) as HTMLInputElement | null;
+      const clearBtn = document.getElementById(
+        "blog-search-clear",
+      ) as HTMLButtonElement | null;
+      const categorySelect = document.getElementById(
+        "blog-category-select",
+      ) as HTMLSelectElement | null;
+      const statusBar = document.getElementById("blog-filter-status");
+      const countEl = document.getElementById("blog-filter-count");
+      const resetBtn = document.getElementById("blog-filter-reset");
+      const emptyResetBtn = document.getElementById("blog-empty-reset");
+      const filteredGrid = document.getElementById("blog-filtered-grid");
+      const emptyState = document.getElementById("blog-filter-empty");
+      const defaultGrid = document.getElementById("blog-default-grid");
+      const paginationNav = document.getElementById("blog-pagination-nav");
+
+      if (
+        !form ||
+        !searchInput ||
+        !categorySelect ||
+        !filteredGrid ||
+        !defaultGrid
+      ) {
+        return;
+      }
+      if (form.dataset.bound === "true") return;
+      form.dataset.bound = "true";
+
+      function syncUrl(query: string, category: string) {
+        const url = new URL(window.location.href);
+        if (query.trim()) {
+          url.searchParams.set("q", query.trim());
+        } else {
+          url.searchParams.delete("q");
+        }
+        if (category) {
+          url.searchParams.set("cat", category);
+        } else {
+          url.searchParams.delete("cat");
+        }
+        window.history.replaceState({}, "", url.toString());
+      }
+
+      async function applyFilters() {
+        const query = searchInput!.value.trim();
+        const category = categorySelect!.value;
+
+        if (clearBtn) {
+          clearBtn.hidden = query.length === 0;
+        }
+
+        syncUrl(query, category);
+
+        if (!query && !category) {
+          filteredGrid!.replaceChildren();
+          filteredGrid!.hidden = true;
+          if (statusBar) statusBar.hidden = true;
+          if (emptyState) emptyState.hidden = true;
+          defaultGrid!.hidden = false;
+          if (paginationNav) paginationNav.hidden = false;
+          return;
+        }
+
+        const allPosts = await getAllBlogItems();
+        const tokens = normalizeStr(query).split(/\s+/).filter(Boolean);
+
+        const matches = allPosts.filter((post) => {
+          if (category && post.category !== category) return false;
+          if (!tokens.length) return true;
+          const haystack = normalizeStr(
+            `${post.title} ${post.category} ${post.description} ${post.content}`,
+          );
+          return tokens.every((token) => haystack.includes(token));
+        });
+
+        defaultGrid!.hidden = true;
+        if (paginationNav) paginationNav.hidden = true;
+        filteredGrid!.replaceChildren();
+
+        if (statusBar && countEl) {
+          statusBar.hidden = false;
+          const total = matches.length;
+          countEl.textContent =
+            total === 1 ? "1 artigo encontrado" : `${total} artigos encontrados`;
+        }
+
+        if (!matches.length) {
+          filteredGrid!.hidden = true;
+          if (emptyState) emptyState.hidden = false;
+          return;
+        }
+
+        if (emptyState) emptyState.hidden = true;
+        filteredGrid!.hidden = false;
+        const fragment = document.createDocumentFragment();
+        matches.forEach((post) => {
+          fragment.appendChild(createBlogCard(post));
+        });
+        filteredGrid!.appendChild(fragment);
+      }
+
+      function resetAll() {
+        searchInput!.value = "";
+        categorySelect!.value = "";
+        applyFilters();
+        searchInput!.focus();
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      searchInput.addEventListener("input", () => {
+        applyFilters();
+      });
+
+      categorySelect.addEventListener("change", () => {
+        applyFilters();
+      });
+
+      clearBtn?.addEventListener("click", () => {
+        searchInput.value = "";
+        applyFilters();
+        searchInput.focus();
+      });
+
+      resetBtn?.addEventListener("click", resetAll);
+      emptyResetBtn?.addEventListener("click", resetAll);
+
+      const initialParams = new URLSearchParams(window.location.search);
+      const initialQ = initialParams.get("q") || "";
+      const initialCat = initialParams.get("cat") || "";
+      if (initialQ || initialCat) {
+        searchInput.value = initialQ;
+        if (
+          Array.from(categorySelect.options).some((o) => o.value === initialCat)
+        ) {
+          categorySelect.value = initialCat;
+        }
+        applyFilters();
+      }
+    }
+
+    setupBlogFilters();
+    document.addEventListener("astro:page-load", setupBlogFilters);
+  </script>
 </Layout>
 
 <style>
@@ -295,6 +678,132 @@ const getPaginationItems = (
     margin: 0 auto;
   }
 
+  .blog-filters-wrap {
+    display: block;
+    max-width: 860px;
+    margin: 28px auto 0;
+  }
+
+  .blog-filters {
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 280px);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .blog-search-field,
+  .blog-select-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 14px;
+    min-height: 48px;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .blog-search-field:focus-within,
+  .blog-select-field:focus-within {
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-elevated);
+  }
+
+  .blog-search-icon {
+    position: absolute;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-dimmed);
+    pointer-events: none;
+  }
+
+  .blog-search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px 12px 44px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    font-size: max(1rem, 16px);
+    line-height: 1.4;
+  }
+
+  .blog-search-input::placeholder {
+    color: var(--color-text-dimmed);
+  }
+
+  .blog-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .blog-search-clear {
+    margin-right: 10px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-border-subtle);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .blog-search-clear:hover {
+    border-color: var(--color-border-hover);
+    color: var(--color-text-main);
+  }
+
+  .blog-category-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 40px 12px 16px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    font-size: max(1rem, 16px);
+    line-height: 1.4;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .blog-category-select option {
+    background: var(--color-bg-card);
+    color: var(--color-text-main);
+  }
+
+  .blog-select-chevron {
+    position: absolute;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-dimmed);
+    pointer-events: none;
+  }
+
+  .blog-search-input:focus-visible,
+  .blog-category-select:focus-visible {
+    outline: 2px solid var(--color-text-main);
+    outline-offset: -2px;
+    border-radius: 14px;
+  }
+
   .blog-grid-section {
     padding: 20px var(--spacing-container-px) var(--spacing-section-py);
   }
@@ -304,13 +813,96 @@ const getPaginationItems = (
     margin: 0 auto;
   }
 
+  .blog-filter-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .blog-filter-status[hidden] {
+    display: none;
+  }
+
+  .blog-filter-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .blog-filter-reset {
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-elevated);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .blog-filter-reset:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  .blog-filter-empty {
+    text-align: center;
+    padding: 56px 24px;
+    border-radius: 20px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .blog-filter-empty[hidden] {
+    display: none;
+  }
+
+  .blog-filter-empty-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    color: var(--color-text-main);
+    margin: 0;
+  }
+
+  .blog-filter-empty-text {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    color: var(--color-text-muted);
+    margin: 0 0 8px;
+    max-width: 440px;
+  }
+
   .blog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: clamp(16px, 3vw, 32px);
   }
 
-  .blog-card {
+  .blog-grid[hidden] {
+    display: none;
+  }
+
+  .pagination-nav[hidden] {
+    display: none;
+  }
+
+  .blog-container :global(.blog-card) {
     display: flex;
     flex-direction: column;
     background: var(--color-bg-card);
@@ -325,31 +917,31 @@ const getPaginationItems = (
       box-shadow 0.3s;
   }
 
-  .blog-card:hover {
+  .blog-container :global(.blog-card:hover) {
     transform: translateY(-8px);
     border-color: var(--color-border-hover);
     box-shadow: var(--shadow-card-hover);
   }
 
-  .card-image-wrap {
+  .blog-container :global(.card-image-wrap) {
     position: relative;
     width: 100%;
     height: 220px;
     overflow: hidden;
   }
 
-  .card-image {
+  .blog-container :global(.card-image) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.4s ease;
   }
 
-  .blog-card:hover .card-image {
+  .blog-container :global(.blog-card:hover .card-image) {
     transform: scale(1.04);
   }
 
-  .card-category {
+  .blog-container :global(.card-category) {
     position: absolute;
     top: 14px;
     left: 14px;
@@ -364,14 +956,14 @@ const getPaginationItems = (
     color: var(--color-text-main);
   }
 
-  .card-content {
+  .blog-container :global(.card-content) {
     display: flex;
     flex-direction: column;
     flex: 1;
     padding: 24px;
   }
 
-  .card-title {
+  .blog-container :global(.card-title) {
     font-family: var(--font-display);
     font-size: clamp(18px, 2vw, 22px);
     font-weight: normal;
@@ -380,7 +972,7 @@ const getPaginationItems = (
     color: var(--color-text-main);
   }
 
-  .card-description {
+  .blog-container :global(.card-description) {
     font-family: var(--font-body);
     font-size: var(--text-small);
     line-height: 1.6;
@@ -389,7 +981,7 @@ const getPaginationItems = (
     flex: 1;
   }
 
-  .card-link {
+  .blog-container :global(.card-link) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -407,13 +999,13 @@ const getPaginationItems = (
       border-color 0.2s;
   }
 
-  .blog-card:hover .card-link {
+  .blog-container :global(.blog-card:hover .card-link) {
     background: var(--color-text-main);
     color: var(--color-bg-main);
     border-color: var(--color-text-main);
   }
 
-  .card-link-icon {
+  .blog-container :global(.card-link-icon) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -532,6 +1124,9 @@ const getPaginationItems = (
   }
 
   @media (max-width: 640px) {
+    .blog-filters {
+      grid-template-columns: 1fr;
+    }
     .blog-grid {
       grid-template-columns: 1fr;
     }

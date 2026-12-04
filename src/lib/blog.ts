@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export const SITE_URL = "https://matheuscostadesign.github.io";
 export const ROADMAP_SLUG = "roadmap-forward-deployed-engineer-ia";
-export const BLOG_PAGE_SIZE = 9;
+export const BLOG_PAGE_SIZE = 30;
 
 export const AUTHOR_SAME_AS = [
   "https://linkedin.com/in/mattheuscosta",
